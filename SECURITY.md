@@ -1,6 +1,6 @@
 # Security policy
 
-craft installs Claude Code plugins that run on your machine: skills Claude follows, and hooks that run on every prompt (`deepen`) and before every `git push` / `gh pr create` (the push guard). Third-party plugins are pinned to commits that were read line by line ([third_party/REVIEW.md](third_party/REVIEW.md)). A security problem in any of this matters, so please report it privately.
+craft installs Claude Code plugins that run on your machine: skills Claude follows, and hooks that run on every prompt (`deepen`, which does nothing unless you set `CRAFT_DEEPEN=on`) and before every `git push` / `gh pr create` (the push guard). Third-party plugins are pinned to commits that were read line by line ([third_party/REVIEW.md](third_party/REVIEW.md)). A security problem in any of this matters, so please report it privately.
 
 ## Reporting a vulnerability
 
