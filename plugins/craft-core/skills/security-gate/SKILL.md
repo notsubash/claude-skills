@@ -10,22 +10,26 @@ The gate answers one question for one commit: **is it safe to ship this diff?** 
 ## 1. Scope
 
 ```bash
-git fetch origin --quiet || true
-BASE=$(git merge-base HEAD origin/HEAD 2>/dev/null || git merge-base HEAD main)
-git diff --name-only "$BASE"...HEAD
-git rev-parse HEAD
+node "${CLAUDE_PLUGIN_ROOT}/skills/security-gate/scripts/gate-scope.mjs"   # or pass a base: ... gate-scope.mjs origin/develop
 ```
 
-The gate covers `BASE...HEAD` plus uncommitted changes. If the working tree is dirty, say so: the verdict only holds for committed code.
+It prints the base and head, whether the working tree is dirty (the verdict then covers committed code only; say so), which review passes the changed files need, and a secret scan of every added line. Exit 1 means secrets in added lines or a tracked `.env`/key file; exit 2 means it couldn't scope, and you never clear a diff you couldn't scope. With no git repo (a pasted diff), scope from the diff by hand: the same passes, the same secret patterns.
 
 ## 2. Checks, in order
 
-Run each check that applies. Record the exact command and a summary of its output. **A check that couldn't run is not a pass.** List it under "Not checked".
+Record each check's exact command and a summary of its output. **A check that couldn't run is not a pass.** List it under "Not checked".
 
-1. **Secrets.** Run `gitleaks detect --log-opts="$BASE..HEAD" --no-banner` if gitleaks is installed. Otherwise grep the diff for key-shaped strings (`AKIA[0-9A-Z]{16}`, `-----BEGIN .*PRIVATE KEY-----`, `sk-[A-Za-z0-9]{20,}`, `ghp_[A-Za-z0-9]{36}`, `xox[bp]-`, and `password|secret|token\s*[:=]\s*['"][^'"]{8,}`), and check that no `.env*`, `*.pem` or `*.key` file is tracked.
-2. **Dependencies.** Only when a manifest or lockfile changed, or once per release. Use the stack's own tool: `npm audit --omit=dev --audit-level=high`, `pnpm audit --prod`, `pip-audit`, `cargo audit`, `govulncheck ./...`, `bundle audit`. New dependencies: check they're maintained, the name isn't a typosquat, and they have no install scripts you didn't expect.
-3. **Code paths, by a fresh reviewer.** The session that wrote the code shouldn't be the one that clears it: it shares the author's assumptions. Hand this step to a subagent with a fresh context. Give it the base and head shas, the list of changed files, and this brief: read every changed file that handles authentication or sessions, authorization (who can read or write which record), user input reaching a query, shell, file path, template, redirect or outbound URL, deserialization, crypto, file uploads, CORS and CSP, webhooks, or secrets and config; for each, name the specific threat checked and what was found, with file and line. Don't tell it what the change is meant to do or why it's safe. If the `security-audit` skill (Cloudflare) is available, have the subagent use its attack classes. If not, have it run Claude Code's built-in `/security-review` on the branch. Then check each finding yourself against the code, and drop only ones you can show are wrong, saying why in the report. If you can't start a subagent, do the review yourself and say so under "Not checked".
-4. **Config and infra.** Debug flags, permissive CORS, disabled TLS verification, new open ports, IAM or token scopes, and logging of secrets or PII.
+1. **Secrets.** Take the script's findings. If it says gitleaks is installed, run the command it prints too. A key in the diff is a finding even if it's deleted in a later commit: it's in history and must be rotated.
+2. **Dependencies.** Only when the `deps` pass is listed, or once per release. Use the stack's own tool: `npm audit --omit=dev --audit-level=high`, `pnpm audit --prod`, `pip-audit`, `cargo audit`, `govulncheck ./...`, `bundle audit`. New dependencies: check they're maintained, the name isn't a typosquat, and they have no install scripts you didn't expect.
+3. **Code paths: one fresh reviewer per concern.** Run each pass the script lists (`authz`, `injection`, `crypto`, `infra`, and `secrets` for config files) as its own subagent with a fresh context. One concern per reviewer, because a reviewer asked to watch for everything goes shallow, and the session that wrote the code shares its assumptions. Give each one only the base and head shas, its files, and its concern:
+   - **authz**: who can read or write which record; every path that reaches the data checks it.
+   - **injection**: user input reaching a query, shell, file path, template, redirect, outbound URL or deserializer.
+   - **crypto**: algorithms, key handling, randomness, TLS verification.
+   - **infra**: CI permissions and triggers, container users, open ports, IAM and token scopes.
+   - **secrets** (config files): debug flags, permissive CORS, logging of secrets or PII.
+
+   Don't tell a reviewer what the change is for or why it's safe. Each returns two lists: **findings** and **ruled out**, both with file and line, and every ruled-out item needs the code that rules it out. If the `security-audit` skill (Cloudflare) is available, have reviewers use its attack classes; if not, Claude Code's `/security-review` is a fallback for a single pass. If you can't start subagents, run the passes yourself one at a time and say so in the report.
+4. **Verify both lists.** The same bar applies both ways: a finding needs code that shows it's reachable, and a dismissal needs code that shows it isn't, across every caller. "Probably validated upstream" or "an unseen lock covers it" is not proof: check it, or keep the finding open. Drop a finding only when you can show it's wrong, and say why in the report.
 
 ## 3. Verdict
 
@@ -44,11 +48,15 @@ Write `.claude/security-gate/<short-sha>.md`, where `<short-sha>` is `git rev-pa
 Verdict: CLEARED | CLEARED WITH NOTES | BLOCKED
 Commit: <full sha>    Base: <base sha>    Date: <ISO date>
 Diff: <n> files, +<a>/-<d>
-Code paths reviewed by: fresh subagent | authoring session
+Reviewed by: fresh subagent per pass | authoring session
 
 ## Findings
 | Severity | Where | Issue | Evidence | Fix |
 |---|---|---|---|---|
+
+## Ruled out
+| Pass | Concern | Why it's safe | Evidence (file:line) |
+|---|---|---|---|
 
 ## Checks run
 - <command> -> <result>
