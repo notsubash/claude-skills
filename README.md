@@ -179,7 +179,7 @@ Skills trigger on their own when what you type matches their description. These 
 
 | Skill | What it does | Say something like |
 |---|---|---|
-| **deepen** · craft-core | Rewrites your first prompt of each session into the version a top professional would write, then waits for your OK. Manual otherwise. | *(automatic on the first prompt)* · `/craft-core:deepen <prompt>` · start a prompt with `!raw` to skip |
+| **deepen** · craft-core | Rewrites a prompt into the version a top professional would write, then waits for your OK. Manual; `CRAFT_DEEPEN=on` runs it on the first prompt of every session. | `/craft-core:deepen <prompt>` |
 | **product-lens** · craft-core | Evidence vs assumptions, the user and pain, outcome metric with guardrails, options incl. do nothing, appetite, thin slice, kill criterion → build / test first / don't build | "is this feature worth building?", "what should we build next?", "review this PRD", "prep customer interviews" |
 | **project-docs** · craft-core | Interviews you, then writes only the docs the project needs: lean CLAUDE.md, PRODUCT.md, decision log + ADRs, glossary, backlog | "set up the docs", "create a CLAUDE.md", "our CLAUDE.md is bloated" |
 | **architecture-decisions** · craft-core | Door size → at most three measurable drivers → options incl. keep-what-exists → spike → one-page ADR with a confirmation check (fitness function) and revisit triggers; design docs, superseding, ADR review. `check-adrs.mjs` validates the folder | "Postgres queue or Redis?", "write an ADR", "design doc for splitting the monolith", "review this ADR" |
@@ -207,7 +207,7 @@ Skills trigger on their own when what you type matches their description. These 
 
 | Stage | Skills |
 |---|---|
-| 1. **Think** | `deepen` hook on the first prompt → `grill-with-docs` interview, ADRs, glossary |
+| 1. **Think** | `/craft-core:deepen` when a request is fuzzy → `grill-with-docs` interview, ADRs, glossary |
 | 2. **Decide what to build** | `product-lens` → build, test first, or don't build |
 | 2b. **Decide how** | `architecture-decisions` for one-way doors → design doc and ADRs, with fitness functions in CI |
 | 3. **Document** | `project-docs` |
@@ -256,17 +256,18 @@ Output turns colorless when piped, in CI, or with `NO_COLOR=1`. In a shell witho
 
 | Setting | Effect |
 |---|---|
-| `CRAFT_DEEPEN=off` | Turn off the first-prompt deepen hook everywhere. A prompt starting with `!raw` skips it for that session |
+| `CRAFT_DEEPEN=on` | Turn on the first-prompt deepen hook (off by default). A prompt starting with `!raw` skips it for that session |
 | `CRAFT_SECURITY_GATE=warn` *(default)* · `enforce` · `off` | Push guard: warn when HEAD has no CLEARED report and the branch touches sensitive files (auth, secrets, manifests and lockfiles, CI, infra); block any push without one; or stay silent |
 | `CRAFT_TEST_GUARD=ask` *(default)* · `enforce` · `warn` · `off` | Test guard: before an edit or command that weakens tests (skip, `.only`, deleted test or assertion, excluded tests or lowered coverage in config, `\|\| true` on a test run, `--no-verify`), ask you, block it, only tell Claude, or stay silent. Changed expected values and swallowed errors go through, but Claude is told to explain them |
 | Output style `craft-core:terse` | Short replies: answer first, one recommendation, never drops warnings. Pick it in `/config` → Output style, or `"outputStyle": "craft-core:terse"` |
 
 Put the `CRAFT_*` switches in your shell profile or the `env` block of `~/.claude/settings.json`.
 
-Every third-party plugin was read line by line before adoption ([third_party/REVIEW.md](third_party/REVIEW.md)). `skills add` applies these into the same scope's settings, and `skills remove` takes them out again:
+Every third-party plugin was read line by line before adoption ([third_party/REVIEW.md](third_party/REVIEW.md)). `skills add` applies these into the same scope's settings, and `skills remove` takes them out again. In the shared scope, `ask` rules go into `.claude/settings.local.json` instead, because a committed ask rule leaves cloud sessions waiting for an answer:
 
 | Plugin | What `skills add` sets | Why |
 |---|---|---|
+| craft-core | deny reading `.env`, `.env.local`, `.env.*.local`, `.env.production`; deny `git * --hard*`, `git checkout -- *`, `git stash drop *`, `git clean *`, `git restore *`, `gh pr merge *`, `gh api *merge*` (Bash and PowerShell) | Actions you can't take back. Deny rules run before auto mode's classifier. They match command text only, so they stop mistakes, not an attacker. `git restore --staged` is blocked too; unstage with `git reset <file>` |
 | superpowers | `env.SUPERPOWERS_DISABLE_TELEMETRY=1` | No third-party logo request from the brainstorming page |
 | ponytail | options `ledger=false`, `sendNames=false` (user settings, via `claude plugin configure`) | No prompt snippets in `~/.config/ponytail` or any webhook |
 | security-guidance | `SECURITY_REVIEW_MODEL` and `SG_AGENTIC_MODEL` = `claude-sonnet-5-5` | Per-turn reviews on Sonnet instead of uncapped Opus |

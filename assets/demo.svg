@@ -91,7 +91,7 @@
 <text x="28" y="384" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">oss           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Contribute upstream the maintainers' way</tspan></text>
 <text x="28" y="404" font-size="14" xml:space="preserve"></text>
 <text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">deepen, product-lens, project-docs, security-gate, senior-pr</tspan></text>
-<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">first-prompt deepen + push guard on git push / gh pr create</tspan></text>
+<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">push guard + test guard + deny rules for .env, resets, merges</tspan></text>
 <text x="28" y="464" font-size="14" xml:space="preserve"></text>
 <text x="28" y="484" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  selected: </tspan><tspan fill="#5d6570">nothing</tspan></text></g>
 <g class="f f13"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#39c5cf">~/work/acme-api </tspan><tspan fill="#8b939e">$ </tspan><tspan fill="#d7dae0">skills</tspan></text>
@@ -113,7 +113,7 @@
 <text x="28" y="384" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">oss           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Contribute upstream the maintainers' way</tspan></text>
 <text x="28" y="404" font-size="14" xml:space="preserve"></text>
 <text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">deepen, product-lens, project-docs, security-gate, senior-pr</tspan></text>
-<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">first-prompt deepen + push guard on git push / gh pr create</tspan></text>
+<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">push guard + test guard + deny rules for .env, resets, merges</tspan></text>
 <text x="28" y="464" font-size="14" xml:space="preserve"></text>
 <text x="28" y="484" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  selected: </tspan><tspan fill="#3fb950">craft-core</tspan></text></g>
 <g class="f f14"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#39c5cf">~/work/acme-api </tspan><tspan fill="#8b939e">$ </tspan><tspan fill="#d7dae0">skills</tspan></text>

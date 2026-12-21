@@ -20,6 +20,6 @@ Then **rewrite the prompt** to ask for exactly that, in the user's voice, as one
 
 Finish with one line asking the user whether to run the rewritten prompt, edit it, or keep the original. **Don't start the task until they answer.**
 
-## Automatic mode
+## Automatic mode (opt-in)
 
-The craft-core `UserPromptSubmit` hook applies this to the first substantial prompt of each session. `!raw` at the start of a prompt skips it for the session; `CRAFT_DEEPEN=off` turns it off.
+With `CRAFT_DEEPEN=on`, the craft-core `UserPromptSubmit` hook applies this to the first substantial prompt of each session. `!raw` at the start of a prompt skips it for that session. It's off by default: on most tasks the model already reads intent well, and a deeper rewrite tends to make the task bigger.

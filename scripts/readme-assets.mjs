@@ -69,7 +69,7 @@ const pickRows = (checked) => [
   row(false, off, 'oss', 'Contribute upstream the maintainers\' way'),
   line(),
   line(['    skills   ', K.gray], 'deepen, product-lens, project-docs, security-gate, senior-pr'),
-  line(['    hooks    ', K.yellow], ['first-prompt deepen + push guard on git push / gh pr create', K.fg]),
+  line(['    hooks    ', K.yellow], ['push guard + test guard + deny rules for .env, resets, merges', K.fg]),
   line(),
   line(['  selected: ', K.gray], checked ? ['craft-core', K.green] : ['nothing', K.gray]),
 ];

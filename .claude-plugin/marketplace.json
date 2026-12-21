@@ -16,7 +16,7 @@
     {
       "name": "craft-core",
       "source": "./plugins/craft-core",
-      "description": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, deepen (+ first-prompt hook, push guard, test guard, terse output style).",
+      "description": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, deepen (+ opt-in first-prompt hook), push guard, test guard, terse output style.",
       "category": "own"
     },
     {

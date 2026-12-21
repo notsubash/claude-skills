@@ -52,7 +52,7 @@ export const THIRD_PARTY_SKILLS = {
 
 // What runs without being asked. Shown before install so nothing is a surprise.
 export const HOOKS = {
-  'craft-core': 'first-prompt deepen (CRAFT_DEEPEN=off) + push guard on git push / gh pr create + test guard asks before tests are weakened (CRAFT_TEST_GUARD)',
+  'craft-core': 'push guard on git push / gh pr create + test guard asks before tests are weakened (CRAFT_TEST_GUARD) + deny rules for .env reads, discarded work and merges + opt-in first-prompt deepen (CRAFT_DEEPEN=on)',
   superpowers: 'SessionStart: injects using-superpowers into every session',
   ponytail: 'SessionStart ruleset + codebase map, SubagentStart, status band',
   'security-guidance': 'every edit and turn: pattern warnings + LLM diff review (pip install, network)',

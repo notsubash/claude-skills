@@ -2,7 +2,7 @@
 
 The README says what each skill does. This page says **what to type, in what order**, for the situations a senior engineer or AI engineer actually hits. Each scenario has three parts: what to install, the flow, and what to watch out for.
 
-How skills fire, in one paragraph: most skills trigger on their own when your prompt matches their description, so plain language works ("raise a PR", "is this worth building?"). Some are manual: type `/plugin:skill`, e.g. `/matt-eng:grill-with-docs`. The `deepen` hook rewrites your **first** prompt of each session and waits for your OK. Start a prompt with `!raw` to skip it when you already know exactly what you want.
+How skills fire, in one paragraph: most skills trigger on their own when your prompt matches their description, so plain language works ("raise a PR", "is this worth building?"). Some are manual: type `/plugin:skill`, e.g. `/matt-eng:grill-with-docs`. When a request is fuzzy, `/craft-core:deepen <prompt>` rewrites it into the version a top professional would write and waits for your OK. Set `CRAFT_DEEPEN=on` to have it run on the first prompt of every session.
 
 **Contents**
 
@@ -37,6 +37,15 @@ skills doctor
 Then, in any Claude Code session: run `/mcp`, pick **context7**, and sign in through the browser. It shows `needs-auth` until you do. No API key needed.
 
 Why global: context7 and caveman don't depend on the project, and global scope means no `.claude/` changes in team repos.
+
+**Permissions, once.** Auto mode is the default, and it decides most approvals for you. Set it up so it doesn't need old workarounds:
+
+1. Run `/permissions` and delete broad allow rules left over from "Yes, and don't ask again" clicks. Auto mode ignores `Bash(*)`-style rules anyway, and a specific one like `Bash(git push *)` also allows `git push --force` without a check.
+2. Run `/auto-mode-setup` to draft what you trust (your org's repos, buckets, hosts) into `autoMode` in `~/.claude/settings.json`. Read the draft before accepting it, and keep `"$defaults"` in each list or yours replaces the built-in rules. `claude auto-mode critique` finds vague or duplicate rules.
+3. Add personal deny rules for secrets outside any project: `Read(~/.ssh/**)` and `Read(~/.aws/**)` in `permissions.deny` of `~/.claude/settings.json`. Open a new session and confirm them in `/permissions`.
+4. Want to approve pushes to the default branch yourself? Put `Bash(git push *)` in `permissions.ask` in your **personal** settings, never in a repo, where it would stall cloud sessions.
+
+`skills add craft-core` adds deny rules for `.env` files, `git reset --hard`, `git clean`, `git restore` and `gh pr merge` to the project. They match command text only, so they stop mistakes, not an attacker.
 
 ---
 
@@ -109,7 +118,7 @@ Team repo, client repo, or a codebase you inherited. **It isn't yours, so don't 
 2. **Clear ask, real size?** "Brainstorm this, then write a plan." Skip this for anything under an hour.
 3. **Touching a library?** Name it with its version, or say "use context7". You'll get current signatures instead of remembered ones.
 4. **Build:** "Implement this test-first." The test guard hook asks before Claude skips, loosens or deletes a test.
-5. **Before you call it done:** superpowers `verification-before-completion` checks that it actually runs. "Is this the simplest version?" runs `/ponytail-review`.
+5. **Before you call it done:** `/verify` has Claude run the app the way a user would; it works without setup. For a project with real setup (services, test data), write the exact steps into a `verify` skill in `.claude/skills/verify/SKILL.md`. superpowers `verification-before-completion` checks the claims in Claude's summary. "Is this the simplest version?" runs `/ponytail-review`.
 6. **Ship:** "Commit this and raise a PR."
 
 **Watch out:** if CI is red, say "get CI green". `test-integrity` fixes the code, not the test. If you ever *do* want to change a test, say so explicitly and say why.
@@ -233,7 +242,7 @@ You have two tools, and they aren't the same thing:
 
 **When not to:** onboarding someone, security reviews, explaining a design, or anything you'll forward to someone. Don't stack it on top of `terse`. Pick one.
 
-Other budget levers: `!raw` skips the deepen rewrite. Keep CLAUDE.md lean (`project-docs`). Turn off skills you aren't using in this project (`skills remove`).
+Other budget levers: keep CLAUDE.md lean (`project-docs`), and check its size with `/context`. Turn off skills you aren't using in this project (`skills remove`).
 
 ---
 

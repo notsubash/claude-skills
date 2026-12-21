@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // UserPromptSubmit hook: on the first substantial prompt of a session, ask Claude
 // to deepen the request (see skills/deepen/SKILL.md) before acting on it.
-// Off switches: CRAFT_DEEPEN=off (everywhere), or start a prompt with "!raw" (this session).
+// Opt-in: it does nothing unless CRAFT_DEEPEN=on. Newer models read intent well, and rewriting
+// every first prompt tends to make tasks bigger rather than better; /craft-core:deepen stays
+// available on demand. When on, a prompt starting with "!raw" skips it for that session.
 import { readFileSync, mkdirSync, existsSync, writeFileSync, readdirSync, statSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -12,11 +14,12 @@ const WEEK_MS = 7 * 24 * 3600 * 1000;
 const META = `Before acting on this first request of the session, deepen it. The goal is a deeper version of the task, not a bigger one.
 Before rewriting it: (1) say what a top professional in this field would do here that the user isn't asking for; (2) name the rawest material they would start from instead of what has already been digested; (3) name the specific methods and tools they would use; (4) say what, other than you or the user, would show the result is right.
 Then rewrite the user's prompt to ask for exactly that, as one copyable fenced block, and ask whether to run it, edit it, or keep the original. Don't start the task until the user answers.
-(Injected by the craft-core plugin's deepen hook. The user turns it off with CRAFT_DEEPEN=off or a prompt starting with !raw.)`;
+(Injected by the craft-core plugin's deepen hook, which the user turned on with CRAFT_DEEPEN=on. A prompt starting with !raw skips it.)`;
 
 function main() {
-  // EVAL_CRAFT_DEEPEN lets `claude plugin eval` cases (which only pass EVAL_* vars) turn it off.
-  if ([process.env.CRAFT_DEEPEN, process.env.EVAL_CRAFT_DEEPEN].some((v) => (v || '').toLowerCase() === 'off')) return;
+  // EVAL_CRAFT_DEEPEN lets `claude plugin eval` cases (which only pass EVAL_* vars) set it too.
+  const mode = (process.env.EVAL_CRAFT_DEEPEN || process.env.CRAFT_DEEPEN || '').toLowerCase();
+  if (mode !== 'on') return;
   let input;
   try { input = JSON.parse(readFileSync(0, 'utf8')); } catch { return; }
   const prompt = String(input.prompt ?? '').trim();

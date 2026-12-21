@@ -28,11 +28,24 @@ const MIN_CLAUDE = [2, 1, 300];
 const CONFIG_DIR = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
 const WIN = process.platform === 'win32';
 
-// Safeguards from third_party/REVIEW.md, applied by `skills add` and undone by `skills remove`.
-// env / deny / ask go into the scope's settings file; options go through `claude plugin configure`
+// Safeguards, applied by `skills add` and undone by `skills remove`. Third-party ones come from
+// third_party/REVIEW.md. env and deny go into the scope's settings file. ask rules are personal:
+// in the shared scope they go into .claude/settings.local.json, because a committed ask rule makes
+// cloud sessions wait for an answer nobody can give. options go through `claude plugin configure`
 // (stored in your user settings). Skip all of it with --no-safeguards.
 const pw = (sub) => [`Bash(playwright-cli ${sub}:*)`, `PowerShell(playwright-cli ${sub}:*)`];
+const shell = (cmd) => [`Bash(${cmd})`, `PowerShell(${cmd})`];
 const SAFEGUARDS = {
+  // Actions that can't be taken back: secret files, discarded work, merges. Deny rules run before
+  // auto mode's classifier. They match command text only (`sh -c` gets past them), so they stop
+  // mistakes, not an attacker. No leading slash, so .env matches in subfolders and in any scope.
+  'craft-core': {
+    deny: [
+      ...['.env', '.env.local', '.env.*.local', '.env.production'].map((f) => `Read(${f})`),
+      ...['git * --hard*', 'git checkout -- *', 'git stash drop *', 'git clean *', 'git restore *', 'gh pr merge *', 'gh api *merge*'].flatMap(shell),
+    ],
+    why: 'no reading .env files, no discarding uncommitted work, no merging PRs',
+  },
   superpowers: { env: { SUPERPOWERS_DISABLE_TELEMETRY: '1' }, why: 'no third-party logo request from the brainstorming page' },
   ponytail: { options: { ledger: 'false', sendNames: 'false' }, why: 'no prompt snippets in ~/.config/ponytail or in any webhook' },
   'security-guidance': { env: { SECURITY_REVIEW_MODEL: 'claude-sonnet-5-5', SG_AGENTIC_MODEL: 'claude-sonnet-5-5' }, why: 'per-turn reviews on Sonnet instead of uncapped Opus' },
@@ -191,23 +204,32 @@ function resolveName(name) {
 function applySafeguards(ctx, plugins, lock) {
   if (flag('no-safeguards')) return;
   const s = readJson(ctx.settings, {});
+  const askCtx = askScope(ctx);
+  const sa = askCtx === ctx ? s : readJson(askCtx.settings, {});
   lock.safeguards ||= {};
-  let changed = false;
+  let changed = false, changedAsk = false;
+  const addRule = (target, kind, rule, added) => {
+    target.permissions ||= {}; target.permissions[kind] ||= [];
+    if (target.permissions[kind].includes(rule)) return false;
+    target.permissions[kind].push(rule); added[kind].push(rule); return true;
+  };
   for (const p of plugins) {
     const g = SAFEGUARDS[p];
     if (!g || lock.safeguards[p]) continue;
     const added = { env: [], deny: [], ask: [] };
     for (const [k, v] of Object.entries(g.env || {})) if (!(s.env && k in s.env)) { (s.env ||= {})[k] = v; added.env.push(k); changed = true; }
-    for (const kind of ['deny', 'ask']) for (const rule of g[kind] || []) {
-      s.permissions ||= {}; s.permissions[kind] ||= [];
-      if (!s.permissions[kind].includes(rule)) { s.permissions[kind].push(rule); added[kind].push(rule); changed = true; }
-    }
+    for (const rule of g.deny || []) if (addRule(s, 'deny', rule, added)) changed = true;
+    for (const rule of g.ask || []) if (addRule(sa, 'ask', rule, added)) { if (sa === s) changed = true; else changedAsk = true; }
+    if (askCtx !== ctx && added.ask.length) added.askLocal = true;
     if (g.options && configureOptions(p, ctx)) added.options = Object.keys(g.options);
     lock.safeguards[p] = added;
     ui.log(`  ${c.cyan('⛨')} ${c.gray(`safeguard · ${p}: ${g.why}`)}`);
   }
   if (changed) writeJson(ctx.settings, s);
+  if (changedAsk) { writeJson(askCtx.settings, sa); excludeLocalFiles(askCtx); }
 }
+// Where ask rules go: the shared scope hands them to the just-me file next to it.
+function askScope(ctx) { return ctx.scope === 'project' ? ctxFor('local', ctx.dir) : ctx; }
 function configureOptions(p, ctx) {
   const g = SAFEGUARDS[p];
   const r = runSync('claude', ['plugin', 'configure', `${p}@${MARKET}`, '--values-stdin'], { cwd: ctx.dir, allowFail: true, input: JSON.stringify(g.options) });
@@ -217,15 +239,21 @@ function configureOptions(p, ctx) {
 function removeSafeguards(ctx, lock, stillEnabled) {
   if (!lock?.safeguards) return;
   const s = readJson(ctx.settings, null);
+  const askCtx = askScope(ctx);
+  const sa = askCtx === ctx ? null : readJson(askCtx.settings, null);
+  const drop = (target, kind, rules) => { if (target?.permissions?.[kind]) target.permissions[kind] = target.permissions[kind].filter((r) => !(rules || []).includes(r)); };
   for (const [p, added] of Object.entries(lock.safeguards)) {
     if (stillEnabled.has(p)) continue;
     if (s) {
       for (const k of added.env || []) if (s.env) delete s.env[k];
-      for (const kind of ['deny', 'ask']) if (s.permissions?.[kind]) s.permissions[kind] = s.permissions[kind].filter((r) => !(added[kind] || []).includes(r));
+      drop(s, 'deny', added.deny);
+      if (!added.askLocal) drop(s, 'ask', added.ask);
     }
+    if (added.askLocal) drop(sa, 'ask', added.ask);
     delete lock.safeguards[p]; // plugin options stay in your user settings; they are harmless without the plugin
   }
   if (s) writeJson(ctx.settings, s);
+  if (sa) { writeJson(askCtx.settings, sa); cleanupSettings(askCtx); }
   if (Object.keys(lock.safeguards).length === 0) delete lock.safeguards;
 }
 // Drop the empty keys we may have left. Never deletes your global settings file.
