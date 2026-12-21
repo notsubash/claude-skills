@@ -1,6 +1,6 @@
 ---
 name: security-gate
-description: Security clearance for a branch before it ships - scans the diff for secrets, vulnerable dependencies and risky code paths, and writes a CLEARED or BLOCKED report with evidence to .claude/security-gate/. Use when the user asks for a security review, audit, check or clearance, when the push guard reports a missing or blocked clearance, or before shipping a diff that touches auth, secrets, input handling, dependencies or network code. Not for general code review.
+description: Use when the user asks for a security review, audit, check or clearance before shipping, when the push guard reports a missing or blocked clearance, or before shipping a diff that touches auth, secrets, input handling, dependencies or network code. Writes a CLEARED or BLOCKED report. Not for general code review.
 ---
 
 # Security clearance gate

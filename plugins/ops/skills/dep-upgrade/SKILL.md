@@ -1,6 +1,6 @@
 ---
 name: dep-upgrade
-description: Update dependencies without importing a supply-chain attack - a 7-day release-age cooldown in the package manager and update bot, install scripts off, lockfile diffs reviewed, majors one at a time, advisories triaged by reachability, new packages vetted, compromised packages handled. Use when the user asks to update or upgrade dependencies or a framework, set up Dependabot or Renovate, fix npm audit or a CVE alert, harden installs, evaluate adding a package, or check exposure to a compromised package. Not for auditing the app's own code (security-gate).
+description: Use when updating or upgrading dependencies or a framework, setting up Dependabot or Renovate, fixing npm audit or CVE alerts, hardening installs, vetting a new package, or checking exposure to a compromised package. Applies a 7-day release-age cooldown. Not for auditing the app's own code (security-gate).
 ---
 
 # Dependency updates

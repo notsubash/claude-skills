@@ -7,8 +7,9 @@ description: {{description}}
 
 <!--
 Skill-creator checklist (delete this comment when done):
-- The description does the triggering. Say what the skill does, then "Use when ..." with the phrases
-  a user would really type. Write it in the third person. Keep it under 1024 characters. Name a near-miss it is NOT for.
+- The description does the triggering, and it loads into every session. Start with "Use when ..." and the
+  phrases a user would really type, then one short clause on what it produces, then "Not for ..." with a
+  near-miss. At most 350 characters (CI checks both). The workflow goes in the body, not here.
 - The body is what a top professional does, in order. Use imperatives, and give the reason when it isn't obvious.
 - Keep it under 500 lines. Move reference detail into sibling files linked from here (one level deep).
 - Scripts go in scripts/ and are called with "${CLAUDE_PLUGIN_ROOT}/skills/{{name}}/scripts/...".

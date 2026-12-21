@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: Set up or repair a project's working docs - a lean CLAUDE.md, plus PRODUCT.md, a decision log, a glossary or a backlog only where the project needs them - after interviewing the user. Use when starting a new repo, when the user asks to set up the docs, create or trim CLAUDE.md, write PRODUCT.md or a product brief, or start a decision log or ADR folder. Not for deciding or writing up one architecture decision (architecture-decisions) or judging whether a feature is worth building (product-lens).
+description: Use when starting a new repo's docs, or creating, trimming or restructuring CLAUDE.md, PRODUCT.md, a product brief, a decision log or an ADR folder. Interviews the user, then writes only the docs the project needs. Not for writing up one decision (architecture-decisions) or judging a feature (product-lens).
 ---
 
 # Project docs

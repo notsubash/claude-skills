@@ -1,6 +1,6 @@
 ---
 name: product-lens
-description: Decide whether a change is worth building, for whom, and how we'll know - evidence vs assumptions, a specific user and pain, an outcome metric, options including do nothing, a thin slice and a kill criterion, ending in a build, test-first or don't-build call. Use when the user asks whether a feature is worth building, what to build next, how to prioritize a backlog, what the success metric should be, who the product is for, to review a PRD or spec for these gaps, or to prepare customer interviews. Not for writing PRODUCT.md (project-docs), choosing a technology or build vs buy (architecture-decisions), or implementing the feature.
+description: Use when deciding whether a feature is worth building, what to build next or how to prioritize a backlog, choosing a success metric, reviewing a PRD or spec, or preparing customer interviews. Ends in a build, test-first or don't-build call. Not for writing PRODUCT.md (project-docs), build vs buy (architecture-decisions), or implementing.
 ---
 
 # Product lens

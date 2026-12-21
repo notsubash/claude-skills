@@ -1,6 +1,6 @@
 ---
 name: oss-contribute
-description: Contribute to an open-source repo the way its maintainers want - fork and upstream setup, the contribution rules, picking and scoping an issue, a test-first fix on its own branch, and a PR in the project's conventions, explaining each step as you go. Use when the user forked or cloned someone else's repo to contribute, wants to pick or take an issue, or wants to send a fix upstream. Not for PRs on the user's own repos (senior-pr).
+description: Use when the user forked or cloned someone else's repo to contribute, wants to pick or take an issue, or wants to send a fix upstream. Follows the project's rules, fixes test-first, and explains each step. Not for PRs on the user's own repos (senior-pr).
 ---
 
 # Open-source contribution

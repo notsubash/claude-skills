@@ -1,6 +1,6 @@
 ---
 name: deepen
-description: Turn a request into a deeper version of itself before doing it - what a top professional would add, the raw material they'd start from, their methods and tools, and what outside check proves the result right - then rewrite the prompt. Use when the user says "deepen this", "make this prompt deeper", "what would a pro do here", or passes a prompt to sharpen.
+description: Use when the user says "deepen this", "make this prompt deeper", "what would a pro do here", or passes a prompt to sharpen. Rewrites it with what a top professional would add, the raw material, methods and tools, and an outside check, then waits for the user.
 disable-model-invocation: true
 argument-hint: "[the prompt to deepen]"
 ---

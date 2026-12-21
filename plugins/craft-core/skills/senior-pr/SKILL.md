@@ -1,6 +1,6 @@
 ---
 name: senior-pr
-description: Write commits and pull requests the way a senior engineer would - one focused conventional commit per logical change, and a PR body covering what changed, why, the risk and how it was tested. Use when the user asks to commit, push, open or raise a PR, or write or fix a PR title, PR body or commit message. Not for reviewing someone else's PR.
+description: Use when the user asks to commit, push, open or raise a PR, or write or fix a PR title, PR body or commit message. Writes one conventional commit per logical change and a PR body with what, why, risk and testing. Not for reviewing someone else's PR.
 ---
 
 # Senior PR

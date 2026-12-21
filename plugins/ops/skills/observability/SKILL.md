@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Make production answerable - one wide structured event per request, error tracking by release, golden signals per critical flow, SLOs with error budgets, and burn-rate alerts that page only on user-visible symptoms. Use when the user asks to add logging, metrics, tracing, monitoring, alerts, dashboards, Sentry or OpenTelemetry, define SLOs or an error budget, reduce alert noise, or asks how they'd know if production broke. Not for debugging one bug (bug-triage) or product analytics (product-lens).
+description: Use when adding logging, metrics, tracing, monitoring, alerts, dashboards, Sentry or OpenTelemetry, defining SLOs or an error budget, reducing alert noise, or when the user asks how they'd know production broke. Not for debugging one request (bug-triage) or product metrics (product-lens).
 ---
 
 # Observability

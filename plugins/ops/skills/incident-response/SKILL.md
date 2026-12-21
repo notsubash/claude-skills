@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Run a live production incident and write its blameless postmortem - declare early, set severity from user impact, mitigate (roll back, flag off) before hunting the root cause, post status updates on a fixed cadence, then write a postmortem with a sourced timeline and owned action items, validated by check-postmortem.mjs. Use when the site, app or API is down or degraded for many users, a deploy just broke production, or the user asks for a status page update, incident report, postmortem or RCA. Not for a single user's bug or an error with no live impact (bug-triage).
+description: Use when the site, app or API is down or degraded for many users, a deploy just broke production, or the user asks for a status page update, incident report, postmortem or RCA. Mitigates first, then writes a blameless postmortem. Not for one user's bug (bug-triage).
 ---
 
 # Incident response

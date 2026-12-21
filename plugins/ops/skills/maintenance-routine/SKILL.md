@@ -1,6 +1,6 @@
 ---
 name: maintenance-routine
-description: Run the recurring health check for a live app - weekly, monthly and quarterly checks ending in a red, amber, green report with owned actions - and set it up to run on a schedule. Use when the user asks for a weekly or monthly maintenance check, an ops or health review, a maintenance checklist, or to schedule recurring checks. Not for fixing a specific bug (bug-triage) or doing the dependency updates themselves (dep-upgrade).
+description: Use when the user asks for a weekly, monthly or quarterly maintenance or health check, an ops review or checklist, or to schedule recurring checks for a live app. Ends in a red, amber, green report with owned actions. Not for fixing a bug (bug-triage) or doing upgrades (dep-upgrade).
 ---
 
 # Maintenance routine
