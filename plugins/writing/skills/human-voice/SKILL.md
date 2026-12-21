@@ -1,6 +1,6 @@
 ---
 name: human-voice
-description: Use when the user asks to "make it human", write it the way they write, humanise text, or draft a post, reply, application answer, project summary, bio or Discord or Slack update they'll publish under their name. Checks every claim against the source.
+description: Use when the user asks to "make it human", write it the way they write, humanise text, answer an application or contest question, or draft a post, reply, project summary, bio or Discord or Slack update they'll publish under their name. Checks every claim against the source.
 ---
 
 # Human voice

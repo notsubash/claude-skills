@@ -1,6 +1,6 @@
 ---
 name: figure-check
-description: Use when the user asks to check that numbers, calculations, labels, formulas, axes or captions are accurate or factually correct before publishing, in a Manim scene, video, chart, slide, doc, post or reply. Recomputes each one in code and lists what's wrong.
+description: Use when the user asks to check that numbers, calculations, labels, formulas, axes or captions are accurate or factually correct, or to check a video, chart, explainer or reply for false information before publishing. Recomputes each one in code and lists what's wrong.
 ---
 
 # Figure check

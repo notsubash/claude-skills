@@ -1,6 +1,6 @@
 ---
 name: architecture-decisions
-description: Use when choosing between technologies or architectures (database, queue, framework, hosting, API style, sync vs async, monolith vs services, build vs buy), asking "why did we pick X", or writing or reviewing an ADR, design doc or RFC. Ends in a one-page ADR. Not for setting up a docs folder (project-docs) or one module's internals.
+description: Use when choosing between technologies or architectures (database, queue, framework, hosting, API style, sync vs async, monolith vs services, build vs buy), asking "which should we use" or "why did we pick X", or writing or reviewing an ADR, design doc or RFC. Ends in a one-page ADR. Not for a docs folder (project-docs) or one module's internals.
 ---
 
 # Architecture decisions
