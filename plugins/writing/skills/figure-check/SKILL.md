@@ -1,6 +1,6 @@
 ---
 name: figure-check
-description: Verify every number, label, formula, axis, caption and factual claim in content before it's published - Manim scenes, videos, charts, slides, docs, posts, replies - by recomputing each one in code from the definition or the data and listing what's wrong. Use when the user asks to check that values, calculations, labels or formulas are accurate or factually correct, or to check a video, chart or reply for false information.
+description: Use when the user asks to check that numbers, calculations, labels, formulas, axes or captions are accurate or factually correct, or to check a video, chart, explainer or reply for false information before publishing. Recomputes each one in code and lists what's wrong.
 ---
 
 # Figure check

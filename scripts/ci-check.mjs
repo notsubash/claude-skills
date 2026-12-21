@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
+const DESC_MAX = 350;
 const err = (m) => errors.push(m);
 const json = (p) => JSON.parse(readFileSync(join(REPO, p), 'utf8'));
 
@@ -63,6 +64,10 @@ for (const p of market.plugins.filter((p) => typeof p.source === 'string')) {
     if (/claude|anthropic/.test(s)) err(`${s}: reserved word in name`);
     if (!meta.description || meta.description.length > 1024) err(`${s}: description missing or over 1024 chars (${(meta.description || '').length})`);
     if (/<[a-z]/i.test(meta.description || '')) err(`${s}: no XML tags in description`);
+    // Every description loads into every session, and Claude Code drops descriptions once the skill
+    // list passes ~1% of the context window. Lead with the trigger so a shortened one still routes.
+    if (!/^Use when\b/.test(meta.description || '')) err(`${s}: description must start with "Use when" (the trigger first)`);
+    if ((meta.description || '').length > DESC_MAX) err(`${s}: description is ${meta.description.length} chars (keep it to ${DESC_MAX}; detail goes in the body)`);
     const lines = text.split('\n').length;
     if (lines > 500) err(`${s}: SKILL.md is ${lines} lines (keep under 500)`);
     const manual = /^(true|yes|on|1)$/i.test(meta['disable-model-invocation'] || '');

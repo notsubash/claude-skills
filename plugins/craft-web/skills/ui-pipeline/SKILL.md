@@ -1,6 +1,6 @@
 ---
 name: ui-pipeline
-description: Run the user's UI pipeline on a page, screen or app - ground it in real reference products, set direction and critique (impeccable), build product visuals (stageshow), remove the AI look (charles-unslop), then finish the details (emil-design-eng), verified with before and after screenshots in a real browser. Use when the user asks to design, redesign or polish a whole page, screen, landing page, dashboard or app, or says the UI looks generic, bland, AI-made or "slop". Not for a single component fix, one style tweak or a bug in UI code; edit those directly.
+description: Use when designing, redesigning or polishing a whole page, screen, landing page, dashboard or app, or when the UI looks generic, bland, AI-made or "slop". Runs impeccable, stageshow, charles-unslop and emil-design-eng in order, with before and after screenshots. Not for one component, one style tweak or a UI bug.
 ---
 
 # UI pipeline

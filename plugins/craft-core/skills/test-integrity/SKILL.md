@@ -1,6 +1,6 @@
 ---
 name: test-integrity
-description: Write tests that would catch a real bug, and make failing tests pass by fixing the code, never by weakening the test - public behavior, real dependencies where cheap, a failing reproduction before a fix, proof each new test can fail, and check-test-diff.mjs on the branch at the end. Use when the user asks to write or add tests, raise coverage, add a regression test, fix failing or flaky tests, "make the tests pass" or get CI green, or review whether tests are any good. Not for setting up CI or test infrastructure from scratch.
+description: Use when the user asks to write or add tests, raise coverage, add a regression test, fix failing or flaky tests, "make the tests pass" or get CI green, or judge whether tests are any good. Fixes the code, never weakens the test. Not for setting up CI or test infrastructure.
 ---
 
 # Test integrity

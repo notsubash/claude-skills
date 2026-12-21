@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fixture tests for the checker scripts that skills run as their verify step:
-// check-adrs.mjs, check-postmortem.mjs, check-test-diff.mjs. Each gets a good input (exit 0)
+// check-adrs.mjs, check-postmortem.mjs, check-test-diff.mjs, gate-scope.mjs. Each gets a good input (exit 0)
 // and a bad one (exit 1, with the expected problems named).
 import { spawnSync, execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -105,6 +105,28 @@ writeFileSync(join(g, 'src/price.py'), 'def price(x):\n    try:\n        return 
 git('rm', '-q', 'tests/test_old.py');
 writeFileSync(join(g, 'pyproject.toml'), '[tool.coverage.report]\nfail_under = 50\n');
 expect('check-test-diff: a weakened branch fails', run(DIFF, [], g), 1, ['lowers a coverage threshold', 'test file deleted', 'skip/xfail', 'removes 1 assertion', 'changes an existing assertion', 'swallows an exception', 'premium-gold']);
+
+// gate-scope, in its own throwaway git repo
+const SCOPE = S('craft-core/skills/security-gate/scripts/gate-scope.mjs');
+const sg = join(tmp, 'gate');
+mkdirSync(join(sg, 'src', 'routes'), { recursive: true }); mkdirSync(join(sg, 'docs'), { recursive: true });
+const sgit = (...a) => execFileSync('git', a, { cwd: sg, stdio: 'ignore' });
+sgit('init', '-q', '-b', 'main'); sgit('config', 'user.email', 't@t'); sgit('config', 'user.name', 't'); sgit('config', 'core.autocrlf', 'false');
+writeFileSync(join(sg, 'src/routes/export.ts'), 'export const x = 1;\n');
+writeFileSync(join(sg, 'docs/api.md'), '# API\n');
+sgit('add', '-A'); sgit('commit', '-qm', 'base'); sgit('checkout', '-qb', 'feat');
+writeFileSync(join(sg, 'docs/api.md'), '# API\n\nUse `process.env.API_KEY`; set token: "<your-token>".\n');
+writeFileSync(join(sg, 'src/routes/export.ts'), 'export const x = 2;\n');
+sgit('commit', '-qam', 'docs and code');
+expect('gate-scope: a clean branch passes', run(SCOPE, [], sg), 0, ['review passes (1)', 'injection', 'src/routes/export.ts', 'none found', 'skipped: secrets, authz']);
+// Fake secrets, assembled at runtime so secret scanners don't flag this file.
+const fakeKey = ['AK', 'IA', 'IOSFODNN7', 'EXAMPLE'].join(''); // AWS's documented example: still flagged
+writeFileSync(join(sg, 'src/routes/export.ts'), `const AWS_ACCESS_KEY_ID = '${fakeKey}';\nexport const x = 2;\n`);
+writeFileSync(join(sg, 'src/auth.ts'), `const pass${'word'} = 'hunter2hunter2';\n`);
+writeFileSync(join(sg, '.env'), 'DB=postgres://u:p@h/db\n');
+sgit('add', '.env');
+expect('gate-scope: a leaking branch fails', run(SCOPE, [], sg), 1, ['DIRTY', 'authz', 'src/routes/export.ts:1  AWS access key  AKIA', 'src/auth.ts:1  hard-coded credential', 'tracked secret files: .env']);
+expect('gate-scope: no repo', run(SCOPE, [], tmp), 2, ['not a git repository']);
 
 rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.error(`\n${failed} failed, ${passed} passed`); process.exit(1); }

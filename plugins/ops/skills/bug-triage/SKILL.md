@@ -1,6 +1,6 @@
 ---
 name: bug-triage
-description: Take a reported or production bug from report to closed - gather the missing facts, find it in logs or the error tracker, set severity from user impact, reproduce it (git bisect for regressions), write the failing test first, fix the root cause and its siblings, repair damaged data, and close the loop with the reporter. Use when the user brings a bug report, Sentry issue or support ticket, a bug seen in production, a regression, or asks to triage or prioritize a bug backlog. Not for an error hit during local development (just debug it), an outage hurting many users right now (incident-response), or flaky tests (test-integrity).
+description: Use when the user brings a bug report, Sentry issue, support ticket, production bug or regression, or asks to triage or prioritize a bug backlog. Takes it from report to a tested root-cause fix and a reply to the reporter. Not for local dev errors, live outages (incident-response) or flaky tests (test-integrity).
 ---
 
 # Bug triage

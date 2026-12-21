@@ -1,6 +1,6 @@
 ---
 name: release
-description: Ship a merged change to users safely - version, user-facing changelog, backward-compatible migrations, one artifact promoted through a progressive rollout with rollback triggers set in advance, tag, hotfixes and flag cleanup. Use when the user asks to cut, tag or publish a release, bump the version, write a changelog or release notes, deploy to production, ship a hotfix, set up release-please or changesets, or plan a rollout. Not for commits or the PR (senior-pr), dependency updates (dep-upgrade), or rolling back during an outage (incident-response).
+description: Use when cutting, tagging or publishing a release, bumping the version, writing a changelog or release notes, deploying to production, shipping a hotfix, setting up release-please or changesets, or planning a rollout. Not for commits or PRs (senior-pr), dependency updates (dep-upgrade) or an outage rollback (incident-response).
 ---
 
 # Release

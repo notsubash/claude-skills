@@ -1,6 +1,6 @@
 ---
 name: maintenance-routine
-description: Run the recurring health check for a live app - weekly, monthly and quarterly checks ending in a red, amber, green report with owned actions - and set it up to run on a schedule. Use when the user asks for a weekly or monthly maintenance check, an ops or health review, a maintenance checklist, or to schedule recurring checks. Not for fixing a specific bug (bug-triage) or doing the dependency updates themselves (dep-upgrade).
+description: Use when the user asks for a weekly, monthly or quarterly maintenance or health check, an ops review or checklist, or to schedule recurring checks for a live app. Ends in a red, amber, green report with owned actions. Not for fixing a bug (bug-triage) or doing upgrades (dep-upgrade).
 ---
 
 # Maintenance routine
@@ -32,6 +32,8 @@ Run the cadence the user asked for (weekly by default). Find the previous report
 - Feature flags at 100% for more than two weeks: remove them (release skill).
 - Runtime and framework end-of-life dates (Node, Python, database version) inside the next 6 months: plan the upgrade.
 - Storage and database growth trend; slow queries list.
+- **Docs that drifted.** Commands in `CLAUDE.md`, the README and the `verify` skill that no longer run, paths that moved, and rules for problems that no longer happen. Fix or delete them (project-docs). A stale rule is worse than none: the agent follows it.
+- **Review comments that repeat.** Read the month's merged PRs (`gh pr list --state merged --limit 50`, then their review comments). A comment made twice becomes a test, a lint rule or one line in `CLAUDE.md` or `REVIEW.md`, so nobody has to make it a third time.
 
 ## 4. Quarterly
 

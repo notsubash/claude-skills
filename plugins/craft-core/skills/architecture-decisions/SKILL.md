@@ -1,6 +1,6 @@
 ---
 name: architecture-decisions
-description: Make and record expensive-to-reverse technical decisions - size the decision, name at most three measurable drivers, compare real options including keeping what exists, decide with an owner and a confidence level, and write a one-page ADR with a confirmation check and revisit triggers. Also design docs, superseding ADRs and ADR review. Use when the user is choosing a database, queue, framework, hosting, API style, sync vs async, monolith vs services or build vs buy, asks "which should we use", to write, record or review an ADR, design doc or RFC, or "why did we pick X". Not for setting up a docs folder (project-docs) or the internal design of one module.
+description: Use when choosing between technologies or architectures (database, queue, framework, hosting, API style, sync vs async, monolith vs services, build vs buy), asking "which should we use" or "why did we pick X", or writing or reviewing an ADR, design doc or RFC. Ends in a one-page ADR. Not for a docs folder (project-docs) or one module's internals.
 ---
 
 # Architecture decisions
