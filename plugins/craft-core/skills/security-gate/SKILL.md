@@ -19,7 +19,7 @@ It prints the base and head, whether the working tree is dirty (the verdict then
 
 Record each check's exact command and a summary of its output. **A check that couldn't run is not a pass.** List it under "Not checked".
 
-1. **Secrets.** Take the script's findings. If it says gitleaks is installed, run the command it prints too. A key in the diff is a finding even if it's deleted in a later commit: it's in history and must be rotated.
+1. **Secrets.** Take the script's findings. If it says gitleaks is installed, run the command it prints too. Treat every key-shaped value in the diff as live: tell the user to remove it, move it to a secret store and **rotate it**. You can't tell from a diff whether a key is a placeholder or a published example, so don't make rotation conditional. A key is a finding even if a later commit deletes it: it's in history.
 2. **Dependencies.** Only when the `deps` pass is listed, or once per release. Use the stack's own tool: `npm audit --omit=dev --audit-level=high`, `pnpm audit --prod`, `pip-audit`, `cargo audit`, `govulncheck ./...`, `bundle audit`. New dependencies: check they're maintained, the name isn't a typosquat, and they have no install scripts you didn't expect.
 3. **Code paths: one fresh reviewer per concern.** Run each pass the script lists (`authz`, `injection`, `crypto`, `infra`, and `secrets` for config files) as its own subagent with a fresh context. One concern per reviewer, because a reviewer asked to watch for everything goes shallow, and the session that wrote the code shares its assumptions. Give each one only the base and head shas, its files, and its concern:
    - **authz**: who can read or write which record; every path that reaches the data checks it.
@@ -65,7 +65,7 @@ Reviewed by: fresh subagent per pass | authoring session
 - <check> - <why>
 ```
 
-Suggest adding `.claude/security-gate/` to `.gitignore` unless the team wants reports in history. Tell the user the verdict in one line and the path to the report. For BLOCKED, list the fixes in priority order and offer to make them, then run the gate again on the new commit.
+Suggest adding `.claude/security-gate/` to `.gitignore` unless the team wants reports in history. Tell the user the verdict in one line and the path to the report. If you can't write the file (no git repo, no Write permission), give the whole report in chat instead, every section included: the ruled-out list is how the user knows what was actually checked. For BLOCKED, list the fixes in priority order and offer to make them, then run the gate again on the new commit.
 
 ## The push guard
 

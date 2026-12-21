@@ -60,13 +60,15 @@ const SECRETS = [
   ['Slack token', /\bxox[bpas]-[A-Za-z0-9-]{10,}/],
   ['hard-coded credential', /\b(?:password|passwd|secret|api[_-]?key|token)\b["']?\s*[:=]\s*["'][^"'\s]{8,}["']/i],
 ];
+// Placeholders only excuse the generic credential pattern. A real key format (AKIA..., ghp_...) is
+// flagged even when it looks like an example: a diff can't prove a key isn't live.
 const PLACEHOLDER = /example|placeholder|changeme|your[_-]|xxxx|\*\*\*\*|<[^>]+>|\$\{|process\.env|os\.environ/i;
 const mask = (s) => `${s.slice(0, 4)}…(${s.length} chars)`;
 const hits = [];
 const scan = (file, lineNo, text) => {
   for (const [kind, re] of SECRETS) {
     const m = text.match(re);
-    if (m && !PLACEHOLDER.test(m[0])) { hits.push(`${file}:${lineNo}  ${kind}  ${mask(m[0])}`); break; }
+    if (m && !(kind === 'hard-coded credential' && PLACEHOLDER.test(m[0]))) { hits.push(`${file}:${lineNo}  ${kind}  ${mask(m[0])}`); break; }
   }
 };
 let file = null, lineNo = 0;

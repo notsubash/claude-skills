@@ -120,7 +120,7 @@ writeFileSync(join(sg, 'src/routes/export.ts'), 'export const x = 2;\n');
 sgit('commit', '-qam', 'docs and code');
 expect('gate-scope: a clean branch passes', run(SCOPE, [], sg), 0, ['review passes (1)', 'injection', 'src/routes/export.ts', 'none found', 'skipped: secrets, authz']);
 // Fake secrets, assembled at runtime so secret scanners don't flag this file.
-const fakeKey = ['AK', 'IA', 'IOSFODNN7', 'ABCDEFG'].join('');
+const fakeKey = ['AK', 'IA', 'IOSFODNN7', 'EXAMPLE'].join(''); // AWS's documented example: still flagged
 writeFileSync(join(sg, 'src/routes/export.ts'), `const AWS_ACCESS_KEY_ID = '${fakeKey}';\nexport const x = 2;\n`);
 writeFileSync(join(sg, 'src/auth.ts'), `const pass${'word'} = 'hunter2hunter2';\n`);
 writeFileSync(join(sg, '.env'), 'DB=postgres://u:p@h/db\n');
