@@ -181,17 +181,17 @@ Skills trigger on their own when what you type matches their description. These 
 |---|---|---|
 | **deepen** · craft-core | Rewrites a prompt into the version a top professional would write, then waits for your OK. Manual; `CRAFT_DEEPEN=on` runs it on the first prompt of every session. | `/craft-core:deepen <prompt>` |
 | **product-lens** · craft-core | Evidence vs assumptions, the user and pain, outcome metric with guardrails, options incl. do nothing, appetite, thin slice, kill criterion → build / test first / don't build | "is this feature worth building?", "what should we build next?", "review this PRD", "prep customer interviews" |
-| **project-docs** · craft-core | Interviews you, then writes only the docs the project needs: lean CLAUDE.md, PRODUCT.md, decision log + ADRs, glossary, backlog | "set up the docs", "create a CLAUDE.md", "our CLAUDE.md is bloated" |
+| **project-docs** · craft-core | Interviews you, then writes only the docs the project needs: lean CLAUDE.md, PRODUCT.md, decision log + ADRs, glossary, backlog, a `verify` skill; proposes deny rules, hooks or CI checks for rules that must hold | "set up the docs", "create a CLAUDE.md", "our CLAUDE.md is bloated" |
 | **architecture-decisions** · craft-core | Door size → at most three measurable drivers → options incl. keep-what-exists → spike → one-page ADR with a confirmation check (fitness function) and revisit triggers; design docs, superseding, ADR review. `check-adrs.mjs` validates the folder | "Postgres queue or Redis?", "write an ADR", "design doc for splitting the monolith", "review this ADR" |
 | **test-integrity** · craft-core | Tests that would catch a real bug: public behavior, real dependencies, independent expected values, a failing test before every fix, proof each test can fail. Failing tests get fixed in the code, never by skipping, loosening or special-casing them. `check-test-diff.mjs` checks the branch | "add tests for X", "get CI green", "make the tests pass", "are these tests any good?" |
-| **security-gate** · craft-core | Scans the branch diff for secrets, vulnerable deps and risky paths; writes a CLEARED/BLOCKED report the push guard checks | "security check before I push", "clear this branch", "run the gate" |
-| **senior-pr** · craft-core | One focused conventional commit per logical change, and a PR body with what, why, risk and how it was tested | "commit this", "raise a PR", "give the PR body", "make this PR senior" |
+| **security-gate** · craft-core | `gate-scope.mjs` scopes the diff and scans added lines for secrets; then one fresh reviewer per concern (authz, injection, crypto, infra), with proof for every finding and every dismissal; writes a CLEARED/BLOCKED report the push guard checks | "security check before I push", "clear this branch", "run the gate" |
+| **senior-pr** · craft-core | Flags changes outside what was asked, then one focused conventional commit per logical change, and a PR body with what, why, risk and how it was tested | "commit this", "raise a PR", "give the PR body", "make this PR senior" |
 | **incident-response** · ops | Declare → severity → roles → mitigate first (rollback, flag off) → status updates on a cadence → handoff → blameless postmortem with sourced timeline and owned, ticketed actions. `check-postmortem.mjs` validates it | "checkout is down", "we're getting 500s since the deploy", "status page update", "write the postmortem" |
 | **bug-triage** · ops | Report → evidence → severity → minimal repro (bisect) → failing test → root-cause fix → data repair → reply | paste a bug report, Sentry issue or ticket; "this is broken in prod"; "triage these bugs". Not for local dev errors |
 | **observability** · ops | Wide events, golden signals, SLOs and error budgets, burn-rate alerts with runbooks | "add logging/monitoring", "set up Sentry/OpenTelemetry", "define SLOs", "too many alerts" |
 | **dep-upgrade** · ops | 7-day release-age cooldown, install scripts off, lockfile review, majors one at a time, compromise response | "update dependencies", "set up Renovate", "fix this CVE", "are we hit by the X compromise?" |
 | **release** · ops | Version, user-facing changelog, expand/contract migrations, progressive rollout with rollback triggers, flag cleanup | "cut a release", "write the changelog", "deploy to prod", "plan the rollout", "hotfix" |
-| **maintenance-routine** · ops | Weekly / monthly / quarterly checks → red-amber-green report with owned actions; can schedule itself | "weekly maintenance check", "health review", "schedule recurring checks" |
+| **maintenance-routine** · ops | Weekly / monthly / quarterly checks, including drifted docs and review comments that repeat → red-amber-green report with owned actions; can schedule itself | "weekly maintenance check", "health review", "schedule recurring checks" |
 | **ui-pipeline** · craft-web | Direction & critique → stageshow demos → charles-unslop → emil polish, verified with playwright screenshots | "redesign this page", "this UI looks generic / AI-made", "polish the settings page". Not for one-component fixes |
 | **oss-contribute** · oss | Fork + upstream, contribution rules, pick and scope an issue, test-first fix, PR in the project's conventions; teaches as it goes | "I forked X, want to contribute", "which issue should I take?" |
 | **human-voice** · writing | Drafts in your voice (video narration, replies, posts), every claim checked against the source | "make it sound like me", "reply to this comment", "answer this application question" |
@@ -303,12 +303,12 @@ Three things stay manual: decline ponytail's offer to add a statusLine, decline 
 <summary><b>Create a new skill</b></summary>
 
 ```bash
-skills new-skill api-contract --bundle craft-core --description "Design and review HTTP API contracts ... Use when ..."
+skills new-skill api-contract --bundle craft-core --description "Use when designing or reviewing an HTTP API contract ... Not for ..."
 ```
 
 Creates `plugins/craft-core/skills/api-contract/SKILL.md` and seven eval cases under `plugins/craft-core/evals/api-contract-*`. Then the [skill-creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) loop (`skills use skill-dev` installs it):
 
-1. **Write the description first.** It's what makes the skill trigger: what it does, then "Use when ..." with the words you'd actually type, and a near-miss it isn't for.
+1. **Write the description first.** It's what makes the skill trigger, and it loads into every session: "Use when ..." with the words you'd actually type, one short clause on what it produces, and a near-miss it isn't for. At most 350 characters; CI checks. Claude Code drops descriptions once the skill list passes about 1% of the context window, so the trigger goes first.
 2. **Write the body** as the steps a top professional takes, in order, under 500 lines. Reference detail goes in sibling files; scripts in Node or Python so they run in both shells.
 3. **Fill in the evals:** 3 prompts that should trigger, 3 near-misses that shouldn't, 1 real task with graders.
 4. **Try it live:** `skills add craft-core --local --source local` in any project, then `/reload-plugins` after each edit.
