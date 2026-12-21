@@ -34,8 +34,9 @@ Push back on vague answers. "Fast" isn't a requirement; "p95 under 300 ms on the
 | `docs/adr/` | Decisions expensive to reverse | The folder and a `README.md` index. Each ADR's content comes from `architecture-decisions` if it's available. |
 | `GLOSSARY.md` | A domain with its own words | Term, meaning, the code name it maps to. Use `domain-modeling` if it's available. |
 | `docs/backlog.md` | Work deferred on purpose | Item, why deferred, the trigger to pick it up. |
+| `.claude/skills/verify/SKILL.md` | Anything with a run or test command | How to check a change works the way a user would: exact install, start, test-data and check commands, from a fresh clone. Claude Code runs a project skill named `verify` before each commit. Suggest running `/verify` once to record the steps, then review them with the user. |
 
-For a small script or prototype, `CLAUDE.md` alone is right. Say so instead of producing six files.
+For a small script or prototype, `CLAUDE.md` alone is right. Say so instead of producing six files. The `verify` skill is worth it as soon as checking a change takes more than one command, for example starting a server or a database.
 
 ## 4. CLAUDE.md rules
 
