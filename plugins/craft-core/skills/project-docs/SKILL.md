@@ -28,7 +28,7 @@ Push back on vague answers. "Fast" isn't a requirement; "p95 under 300 ms on the
 
 | File | When | Contents |
 |---|---|---|
-| `CLAUDE.md` | Always | Under 100 lines: one-line purpose, a doc map, non-negotiables, the commands table, conventions (branches, commits, PRs). Only what Claude can't learn from the code. Link out instead of inlining. |
+| `CLAUDE.md` | Always | Under 100 lines: one-line purpose, a doc map, non-negotiables (each with the enforcement from step 5), the commands table, conventions (branches, commits, PRs). Only what Claude can't learn from the code. Link out instead of inlining. |
 | `PRODUCT.md` | Anything user-facing | Problem, users, success metric, scope and non-goals, key flows, open questions. |
 | `docs/decision-log.md` | Decisions you might revisit | A table: date, decision, why, alternatives, revisit-when, link. |
 | `docs/adr/` | Decisions expensive to reverse | The folder and a `README.md` index. Each ADR's content comes from `architecture-decisions` if it's available. |
@@ -40,6 +40,7 @@ For a small script or prototype, `CLAUDE.md` alone is right. Say so instead of p
 
 ## 4. CLAUDE.md rules
 
+- Each non-negotiable line says how it's enforced, in brackets at the end: `(enforced: deny rule in .claude/settings.json)` or `(not enforced yet: proposed CI check, see below)`. See step 5.
 - Plain imperatives, each with its reason ("use the retry client, because it refreshes expired tokens"). The reason tells Claude when a rule doesn't apply. No IMPORTANT, MUST or NEVER in capitals, and no "think hard": the effort setting handles that.
 - Commands in a table, with the ones that cost money or touch production marked.
 - Don't restate what lint, the type checker or CI already enforces. No folder-by-folder tour of the code, which goes stale; no step-by-step procedures, which belong in a skill; no fix for a mistake the model no longer makes.
@@ -59,4 +60,4 @@ Bash deny rules match the command text only (`sh -c` gets past them), so for sec
 
 ## 6. Finish
 
-Show the user the file list with a one-line purpose for each, and the enforcement you added or proposed. Suggest `/context` to see how much space CLAUDE.md takes, and `/doctor prompt-audit` to find stale lines after a model change. Commit only if they ask, as `docs: add project docs`.
+Show the user the file list with a one-line purpose for each. Then, for **every** non-negotiable, name its enforcement (written, or proposed and waiting for their OK), or say why it can't be enforced yet. A non-negotiable that exists only as a CLAUDE.md sentence is not done. Suggest `/context` to see how much space CLAUDE.md takes, and `/doctor prompt-audit` to find stale lines after a model change. Commit only if they ask, as `docs: add project docs`.
