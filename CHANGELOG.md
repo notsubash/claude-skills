@@ -22,6 +22,13 @@ What changed for people who use `skills`. Newest first. Each version is a git ta
 
 ### Changed
 
+- **The deepen hook is off by default.** Set `CRAFT_DEEPEN=on` to have it rewrite the first prompt of each session. `/craft-core:deepen` still works on demand. Newer models read intent well, and rewriting every first prompt tended to make tasks bigger rather than better.
+- **craft-core adds deny rules** for actions you can't take back: reading `.env` files, `git reset --hard`, `git checkout --`, `git stash drop`, `git clean`, `git restore`, and merging PRs with `gh`. `skills remove craft-core` takes them out; `--no-safeguards` skips them. `skills doctor` flags an existing install that doesn't have them yet.
+- **ask rules from safeguards stay out of shared settings.** In the shared scope, playwright-cli's ask rules go into `.claude/settings.local.json`, because a committed ask rule leaves cloud sessions waiting for an answer.
+- **project-docs** turns each non-negotiable it can't take back into a deny rule, hook or CI check (proposed, written only with your OK), asks for a reason on every CLAUDE.md rule, and leaves out capital-letter emphasis, code tours and step-by-step procedures.
+- **security-gate** hands the code-path review to a fresh subagent, so the session that wrote the code doesn't clear it. The report says who reviewed.
+- **Playbook**: a one-time permissions setup for auto mode, and `/verify` before calling a feature done.
+
 - **All own skills trimmed and de-conflicted.** Shorter descriptions (they load into every session), with "Not for" boundaries so each request has one owner: flaky tests → test-integrity, live outages and rollbacks → incident-response, build vs buy → architecture-decisions, PRODUCT.md → project-docs, local dev errors and one-component UI fixes → no skill. Removed duplicated principles and anti-pattern lists, the CLAUDE.md "Current state" line (it contradicted "nothing that changes weekly"), and a hard-coded Windows assumption.
 - **Skills stay in scope.** dep-upgrade, observability and release do the part you asked for and suggest the rest instead of reconfiguring the project; test-integrity and architecture-decisions don't add new test infrastructure or CI checks unasked.
 - **bug-triage** no longer quarantines flaky tests on its own (that contradicted test-integrity and the test guard).
