@@ -66,6 +66,13 @@ mode treats its tool output as overriding the skill. Details: third_party/REVIEW
   },
 };
 
+// i-have-adhd's own SessionStart hook loads ADHD mode into every session while this file exists,
+// in every project where the plugin is enabled. The file is per machine, so a teammate who gets
+// core from a shared repo stays on demand. `skills adhd on|off` writes and deletes it.
+const ADHD = 'i-have-adhd';
+const ADHD_FLAG = join(CONFIG_DIR, '.i-have-adhd-always');
+const adhdAlways = () => existsSync(ADHD_FLAG);
+
 // ---------- arguments ----------
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -373,6 +380,12 @@ async function cmdAdd() {
   const { added } = await addPlugins(ctx, names);
   summarize(ctx, added);
   nextSteps(ctx);
+  adhdNote(added);
+}
+
+function adhdNote(added) {
+  if (!added.includes(ADHD) || adhdAlways()) return;
+  ui.log(`  ${sym.arrow} ADHD mode is on demand: ${c.accent('/i-have-adhd')}. To keep it on in every session: ${c.accent('skills adhd on')}`);
 }
 
 function summarize(ctx, added) {
@@ -418,6 +431,24 @@ async function cmdUse() {
   const { added } = await addPlugins(ctx, r.plugins);
   summarize(ctx, added);
   nextSteps(ctx);
+  adhdNote(added);
+}
+
+async function cmdAdhd() {
+  const want = positional[0];
+  if (want && !['on', 'off'].includes(want)) die('usage: skills adhd [on|off]');
+  if (want === 'on') { mkdirSync(CONFIG_DIR, { recursive: true }); writeFileSync(ADHD_FLAG, ''); }
+  if (want === 'off') rmSync(ADHD_FLAG, { force: true });
+  ui.banner('ADHD mode');
+  if (adhdAlways()) ui.ok(`always on ${c.gray('· loads at the start of every session; "stop adhd mode" ends it for one session')}`);
+  else ui.ok(`on demand ${c.gray('· /i-have-adhd turns it on for a session, "stop adhd mode" turns it off')}`);
+  const where = ALL_SCOPES.filter((s) => { try { return enabled(ctxFor(s)).includes(ADHD); } catch { return false; } });
+  ui.kv('enabled', where.length ? c.green(where.map(scopeName).join(', ')) : c.gray('not here'));
+  if (!where.length) ui.warn(`${ADHD} isn't enabled here or globally. Add it: ${c.accent(`skills add ${ADHD} --global`)} (every project) or ${c.accent('skills add core')}`);
+  else if (!where.includes('user')) ui.hint(`Enabled in this project only. For every project: skills add ${ADHD} --global`);
+  ui.blank();
+  if (want) ui.log(`  ${sym.arrow} takes effect in new sessions, or after ${c.accent('/clear')}`);
+  else ui.hint(adhdAlways() ? 'skills adhd off → back to on demand' : 'skills adhd on → keep it on in every session');
 }
 
 // Plugins this folder's settings enable that this machine hasn't downloaded yet.
@@ -611,6 +642,13 @@ function cmdDoctor() {
     for (const p of on.filter((x) => SAFEGUARDS[x])) check(lock?.safeguards?.[p], `${p} safeguard ${c.gray(`(${SAFEGUARDS[p].why})`)}`, `skills remove ${p}${scopeFlag(scope)} && skills add ${p}${scopeFlag(scope)}`);
   }
   if (!anything) { ui.blank(); ui.info(`no craft plugins here or globally ${c.gray('— run `skills` to pick some')}`); }
+  const adhdOn = ALL_SCOPES.some((s) => { try { return enabled(ctxFor(s)).includes(ADHD); } catch { return false; } });
+  if (adhdOn || adhdAlways()) {
+    ui.blank();
+    ui.log(`  ${c.bold('ADHD mode')} ${c.gray(`· ${ADHD_FLAG}`)}`);
+    if (!adhdOn) ui.warn(`always on is set, but ${ADHD} isn't enabled here or globally, so nothing loads ${c.gray(`(skills add ${ADHD} --global, or skills adhd off)`)}`);
+    else ui.ok(adhdAlways() ? 'always on' : `on demand ${c.gray('(/i-have-adhd; skills adhd on keeps it on)')}`);
+  }
   ui.blank();
   ui.log(bad ? `  ${sym.fail} ${c.red(`${bad} problem${bad > 1 ? 's' : ''}`)}` : `  ${sym.ok} ${c.green('all good')}`);
   process.exitCode = bad ? 1 : 0;
@@ -714,6 +752,12 @@ async function interactive() {
   if (toAdd.length) ({ added } = await addPlugins(ctx, toAdd));
   summarize(ctx, added);
   if (added.length) nextSteps(ctx);
+  if (added.includes(ADHD) && !adhdAlways() && !assumeYes) {
+    ui.blank();
+    const always = await confirm({ message: 'Keep ADHD mode on in every session on this machine? (No: type /i-have-adhd when you want it)', initial: false });
+    if (!isCancel(always) && always) { mkdirSync(CONFIG_DIR, { recursive: true }); writeFileSync(ADHD_FLAG, ''); ui.ok(`ADHD mode always on ${c.gray('· skills adhd off to undo')}`); }
+    else ui.hint('ADHD mode stays on demand: /i-have-adhd · skills adhd on to keep it on');
+  }
 }
 
 // ---------- authoring ----------
@@ -939,6 +983,7 @@ function help() {
   row('skills use [scenario]', 'install a scenario recipe (no arg: list them)');
   row('skills add <name>...', 'plugin, bundle or skill name');
   row('skills remove <name>...', 'uninstall + prune unused deps');
+  row('skills adhd [on|off]', 'ADHD mode in every session, or on demand');
   ui.blank();
   ui.log(`  ${c.bold('See')}`);
   row('skills list', 'everything, with what\'s enabled where');
@@ -967,7 +1012,7 @@ function help() {
 // ---------- main ----------
 const commands = {
   list: cmdList, ls: cmdList, add: cmdAdd, install: cmdAdd, remove: cmdRemove, rm: cmdRemove, uninstall: cmdRemove,
-  use: cmdUse, info: cmdInfo, show: cmdInfo, sync: cmdSync, update: cmdUpdate, doctor: cmdDoctor,
+  use: cmdUse, adhd: cmdAdhd, info: cmdInfo, show: cmdInfo, sync: cmdSync, update: cmdUpdate, doctor: cmdDoctor,
   'new-skill': newSkill, vet, help, '--help': help, '-h': help, pick: interactive, 'self-update': selfUpdate,
   completion: cmdCompletion, __complete: completeWords, version: cmdVersion, '--version': cmdVersion, '-v': cmdVersion,
   '__update-check': () => update.refreshCache(DEFAULT_SOURCE, UPDATE_CACHE),
