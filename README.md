@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/notsubash/claude-skills/actions/workflows/ci.yml"><img src="https://github.com/notsubash/claude-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/skills-17_own_·_42_pinned-f5a623" alt="skills">
+  <img src="https://img.shields.io/badge/skills-17_own_·_43_pinned-f5a623" alt="skills">
   <img src="https://img.shields.io/badge/Claude_Code-%E2%89%A5_2.1.300-1b1e24" alt="Claude Code ≥ 2.1.300">
   <img src="https://img.shields.io/badge/runs_on-Windows_·_macOS_·_Linux-1b1e24" alt="Windows, macOS and Linux">
 </p>
@@ -88,6 +88,7 @@ flowchart TD
 | **Shipping something risky** | `skills use security` | shared | two files to commit |
 | Wanting a skill **everywhere** (writing, skill-creator) | `skills add writing --global` | global | nothing (lives in `~/.claude/`) |
 | Wanting **current library docs** and an on-demand **terse voice** in every project | `skills add context7 caveman --global`, then `/mcp` → context7 → sign in | global | nothing |
+| Wanting **ADHD mode** (next action first, numbered steps, no tangents) in every session | `skills add i-have-adhd --global`, then `skills adhd on` | global | nothing |
 | On a **fresh clone or new machine** | `skills` (offers to download) or `skills sync` | whatever the repo declares | nothing, it downloads what settings enable |
 | **Editing a skill** in this repo and testing it | `skills add craft-core --local --source local` | just me | nothing; edits apply on `/reload-plugins` |
 | **Done with it** | `skills` → *Review or remove*, or `skills remove core` | the one it's in | everything it added is removed |
@@ -157,7 +158,7 @@ skills info <name>    # one plugin or skill: its skills, hooks, safeguards, pin,
 
 | Bundle | Brings | Skills |
 |---|---|---|
-| **core** | craft-core + ops + [superpowers](https://github.com/obra/superpowers) + [matt-eng](https://github.com/mattpocock/skills) + [ponytail](https://github.com/DietrichGebert/ponytail) | 42 |
+| **core** | craft-core + ops + [superpowers](https://github.com/obra/superpowers) + [matt-eng](https://github.com/mattpocock/skills) + [ponytail](https://github.com/DietrichGebert/ponytail) + [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 43 |
 | **web** | craft-web + [stageshow](https://github.com/benjitaylor/skills) + [charles-design](https://github.com/LemonFace0309/charles-skills) + [emil-design-eng](https://github.com/emilkowalski/skills) + [playwright-cli](https://github.com/microsoft/playwright-cli). [impeccable](https://github.com/pbakaus/impeccable) is opt-in | 6 |
 | **security** | Anthropic's [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) hooks + Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill) | 1 + hooks |
 
@@ -197,7 +198,7 @@ Skills trigger on their own when what you type matches their description. These 
 | **human-voice** · writing | Drafts in your voice (video narration, replies, posts), every claim checked against the source | "make it sound like me", "reply to this comment", "answer this application question" |
 | **figure-check** · writing | Recomputes every number, label, axis and formula in code before you publish, reading the Manim scene source against what it draws | "check the numbers in this chart/video/post", "is this factually right?" |
 
-**Third-party highlights** (in core/web): `superpowers:brainstorming` → `writing-plans` → `test-driven-development` / `subagent-driven-development`; `matt-eng:grill-with-docs` (interviews you, writes ADRs), `to-spec`, `to-tickets`, `domain-modeling`; `ponytail` (keeps solutions simple; `/ponytail-review`); `charles-unslop`, `emil-design-eng`, `playwright-cli`, `stageshow`.
+**Third-party highlights** (in core/web): `superpowers:brainstorming` → `writing-plans` → `test-driven-development` / `subagent-driven-development`; `matt-eng:grill-with-docs` (interviews you, writes ADRs), `to-spec`, `to-tickets`, `domain-modeling`; `ponytail` (keeps solutions simple; `/ponytail-review`); `i-have-adhd` (ADHD mode: replies lead with the next action, number the steps and restate where you are; `/i-have-adhd` for one session, `skills adhd on` for every session, "stop adhd mode" to end); `charles-unslop`, `emil-design-eng`, `playwright-cli`, `stageshow`.
 
 **Standalone, best installed globally:** `context7` (current, version-specific library docs through Context7's hosted MCP server; name the version, or say "use context7"); `caveman` (`/caveman` for a terse voice, `/ultracave` for real token savings, `stop caveman` to end; upstream's hooks left out, so it's off until you ask). Full read-throughs in [third_party/REVIEW.md](third_party/REVIEW.md).
 
@@ -228,6 +229,7 @@ Skills trigger on their own when what you type matches their description. These 
 | `skills use [scenario]` | Install a scenario recipe. No argument lists them: `everyday`, `existing-repo`, `frontend`, `live-app`, `security`, `contribute`, `writing`, `skill-dev` |
 | `skills add <name>...` | Plugins, bundles or skill names, several at once |
 | `skills remove <name>...` | Uninstall, prune dependencies nothing else needs, undo its safeguards, tidy empty settings |
+| `skills adhd [on\|off]` | ADHD mode (i-have-adhd) in every session on this machine, or back to on demand. No argument shows which, and where the plugin is enabled |
 | `skills list` | Catalog, with what's enabled in each scope |
 | `skills info <name>` | Skills, hooks, safeguards, upstream pin, bundles it's part of, where it's enabled |
 | `skills sync` | Download every plugin this project's shared and just-me settings enable |
@@ -259,6 +261,7 @@ Output turns colorless when piped, in CI, or with `NO_COLOR=1`. In a shell witho
 | `CRAFT_DEEPEN=on` | Turn on the first-prompt deepen hook (off by default). A prompt starting with `!raw` skips it for that session |
 | `CRAFT_SECURITY_GATE=warn` *(default)* · `enforce` · `off` | Push guard: warn when HEAD has no CLEARED report and the branch touches sensitive files (auth, secrets, manifests and lockfiles, CI, infra); block any push without one; or stay silent |
 | `CRAFT_TEST_GUARD=ask` *(default)* · `enforce` · `warn` · `off` | Test guard: before an edit or command that weakens tests (skip, `.only`, deleted test or assertion, excluded tests or lowered coverage in config, `\|\| true` on a test run, `--no-verify`), ask you, block it, only tell Claude, or stay silent. Changed expected values and swallowed errors go through, but Claude is told to explain them |
+| `skills adhd on` · `off` *(default)* | ADHD mode loads at the start of every session (and after `/clear` or compact) wherever i-have-adhd is enabled. It writes `~/.claude/.i-have-adhd-always`, so it's per machine: teammates who get `core` from the repo stay on demand. Off: `/i-have-adhd` turns it on for one session. Either way, "stop adhd mode" ends it for the session. When on, it adds about 1.8k tokens to each session |
 | Output style `craft-core:terse` | Short replies: answer first, one recommendation, never drops warnings. Pick it in `/config` → Output style, or `"outputStyle": "craft-core:terse"` |
 
 Put the `CRAFT_*` switches in your shell profile or the `env` block of `~/.claude/settings.json`.
