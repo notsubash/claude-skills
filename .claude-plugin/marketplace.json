@@ -10,7 +10,7 @@
     {
       "name": "core",
       "source": "./plugins/core",
-      "description": "Bundle for every project: craft-core (senior PRs, project docs, product lens, architecture decisions, test integrity, security gate, deepen hook, test guard), ops (incident response, bug triage, observability, dependency updates, releases, maintenance) plus superpowers, Matt Pocock's planning/DDD skills and ponytail.",
+      "description": "Bundle for every project: craft-core (senior PRs, project docs, product lens, architecture decisions, test integrity, security gate, deepen hook, test guard), ops (incident response, bug triage, observability, dependency updates, releases, maintenance) plus superpowers, Matt Pocock's planning/DDD skills, ponytail and i-have-adhd.",
       "category": "bundle"
     },
     {
@@ -227,6 +227,16 @@
         "./caveman-help"
       ],
       "description": "Third-party (Julius Brussee, Apache-2.0), a subset: the caveman, ultracave and megacave voices plus caveman-help. Upstream hooks are left out, so it is off until you type /caveman. Review: third_party/REVIEW.md#caveman",
+      "category": "third-party"
+    },
+    {
+      "name": "i-have-adhd",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ayghri/i-have-adhd.git",
+        "sha": "658a9d0ff51e087300d864d8fa3569426337f997"
+      },
+      "description": "Third-party (Ayoub Ghriss, MIT). ADHD mode: replies lead with the next action, number the steps, restate where you are, keep tangents for later and give concrete time estimates. On demand with /i-have-adhd; `skills adhd on` keeps it on in every session. Has an opt-in SessionStart hook. Review: third_party/REVIEW.md#i-have-adhd",
       "category": "third-party"
     }
   ]

@@ -9,7 +9,7 @@ export function loadMarketplace(repo) {
 
 // One line each, for lists and the picker. The marketplace description stays the long form.
 export const BLURB = {
-  core: 'The everyday stack: craft-core + ops + superpowers + matt-eng + ponytail',
+  core: 'The everyday stack: craft-core + ops + superpowers + matt-eng + ponytail + i-have-adhd',
   'craft-core': 'Senior PRs, security gate, docs, product lens, ADRs, honest tests',
   ops: 'Incidents, bug triage, observability, deps, releases, maintenance',
   web: 'UI/UX stack: craft-web + stageshow + charles + emil + playwright',
@@ -30,6 +30,7 @@ export const BLURB = {
   'emil-design-eng': 'Design-engineering details for UI polish and motion',
   context7: 'Current, version-specific library docs over MCP (sign in with /mcp)',
   caveman: 'Terse caveman voice on demand: /caveman, /ultracave, stop caveman',
+  'i-have-adhd': 'ADHD mode: next action first, numbered steps, no tangents (/i-have-adhd)',
 };
 
 // Skills inside third-party plugins (own plugins are read from disk). Kept in step with
@@ -48,6 +49,7 @@ export const THIRD_PARTY_SKILLS = {
   'security-guidance': [],
   context7: ['context7-mcp'],
   caveman: ['caveman', 'ultracave', 'megacave', 'caveman-help'],
+  'i-have-adhd': ['i-have-adhd'],
 };
 
 // What runs without being asked. Shown before install so nothing is a surprise.
@@ -57,6 +59,7 @@ export const HOOKS = {
   ponytail: 'SessionStart ruleset + codebase map, SubagentStart, status band',
   'security-guidance': 'every edit and turn: pattern warnings + LLM diff review (pip install, network)',
   impeccable: 'prebuilt engine binary with network on session start, every edit and stop',
+  'i-have-adhd': 'SessionStart: loads ADHD mode only after `skills adhd on` (off by default)',
 };
 
 export const SECTIONS = { bundle: 'Bundles', own: 'My plugins', 'third-party': 'Third-party (pinned)' };
