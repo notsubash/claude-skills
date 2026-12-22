@@ -18,6 +18,7 @@ const COMMANDS = {
   add: ['install a plugin, bundle or skill', { ...SCOPE, ...DIR, ...INSTALL, '--accept-impeccable': 'allow impeccable\'s binary hooks' }, 'installable', Infinity],
   remove: ['uninstall and prune unused deps', { ...SCOPE, ...DIR, '--yes': 'don\'t ask' }, 'enabled', Infinity],
   use: ['install a scenario recipe', { ...SCOPE, ...DIR, ...INSTALL }, 'recipe', 1],
+  adhd: ['ADHD mode in every session, or on demand', {}, 'adhd', 1],
   list: ['everything, with what\'s enabled where', DIR, null, 0],
   info: ['skills, hooks, safeguards, pin', {}, 'installable', 1],
   doctor: ['check tools, settings, downloads', DIR, null, 0],
@@ -75,6 +76,8 @@ export function complete(words, data) {
       const scope = rest.includes('--global') || rest.includes('-g') || rest.includes('--user') ? 'user'
         : rest.includes('--local') || rest.includes('--just-me') ? 'local' : rest.includes('--shared') ? 'project' : null;
       args = [...new Set(data.enabled(scope))].map((n) => [n, data.plugins.find((p) => p.name === n)?.blurb || '']);
+    } else if (kind === 'adhd') {
+      args = [['on', 'every session on this machine'], ['off', 'back to /i-have-adhd on demand']];
     } else if (kind === 'recipe') {
       args = data.recipes.map((r) => [r.id, r.title]);
     } else if (kind === 'completion') {

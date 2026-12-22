@@ -31,6 +31,7 @@ How skills fire, in one paragraph: most skills trigger on their own when your pr
 npm i -g github:notsubash/claude-skills#semver:x
 skills add context7 caveman --global     # useful in every project, commit nothing
 skills add writing --global              # if you write posts, replies, video scripts
+skills add i-have-adhd --global && skills adhd on   # ADHD mode in every session (optional)
 skills doctor
 ```
 
@@ -241,6 +242,8 @@ You have two tools, and they aren't the same thing:
 - `stop caveman` or `normal mode` turns it off. `/caveman-help` shows the cheat sheet. Ignore the commit, review and compress skills it lists, which aren't installed.
 
 **When not to:** onboarding someone, security reviews, explaining a design, or anything you'll forward to someone. Don't stack it on top of `terse`. Pick one.
+
+**ADHD mode** (`i-have-adhd`, in `core`) is about shape, not length: the next action first, numbered steps, "step 3 of 5 done" every turn, tangents saved for the end, time estimates in minutes. `/i-have-adhd` for one session; `skills adhd on` keeps it on in every session, and it survives `/clear` and `/compact`. "stop adhd mode" ends it. Use it instead of caveman or `terse`, not on top of them. When always-on, it costs about 1.8k tokens per session.
 
 Other budget levers: keep CLAUDE.md lean (`project-docs`), and check its size with `/context`. Turn off skills you aren't using in this project (`skills remove`).
 

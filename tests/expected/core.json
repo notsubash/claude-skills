@@ -2,6 +2,7 @@
   "plugins": [
     "core",
     "craft-core",
+    "i-have-adhd",
     "matt-eng",
     "ops",
     "ponytail",
@@ -15,6 +16,7 @@
     "craft-core:security-gate",
     "craft-core:senior-pr",
     "craft-core:test-integrity",
+    "i-have-adhd:i-have-adhd",
     "matt-eng:codebase-design",
     "matt-eng:domain-modeling",
     "matt-eng:grill-with-docs",

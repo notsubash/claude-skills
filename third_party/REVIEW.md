@@ -1,6 +1,6 @@
 # Third-party reviews
 
-Every non-binary file of every pinned third-party plugin was read line by line on 2026-11-19, by 13 reader subagents (Opus 5.5 at medium effort for code, Haiku 5.5 for Markdown and tests) working in fresh contexts on checkouts of the exact pinned commits. Nothing was executed. Claims marked **verified** were re-checked by hand against the source. `manifest.json` holds the machine-readable summary. [context7](#context7) and [caveman](#caveman) were added on 2026-11-22 and read the same way, in one session.
+Every non-binary file of every pinned third-party plugin was read line by line on 2026-11-19, by 13 reader subagents (Opus 5.5 at medium effort for code, Haiku 5.5 for Markdown and tests) working in fresh contexts on checkouts of the exact pinned commits. Nothing was executed. Claims marked **verified** were re-checked by hand against the source. `manifest.json` holds the machine-readable summary. [context7](#context7) and [caveman](#caveman) were added on 2026-11-22 and read the same way, in one session. [i-have-adhd](#i-have-adhd) was added on 2026-12-22 the same way.
 
 **Bottom line:** nothing malicious anywhere. The findings are about defaults, cost, privacy and how hard some skills push the model. The settings recommended below are listed in [Recommended settings](#recommended-settings).
 
@@ -19,6 +19,7 @@ Every non-binary file of every pinned third-party plugin was read line by line o
 | [emil-design-eng](#emil-design-eng) | 1 (685) | adopt with notes | Points at a `choreograph` skill that isn't pinned |
 | [context7](#context7) | 8 (~560) | adopt with notes | Doc queries go to a hosted service, and the skill doesn't warn against pasting private code into them |
 | [caveman](#caveman) | 8 (~330) | adopt with notes | By upstream's own numbers `caveman` saves ~3% over "Answer concisely"; only `ultracave` saves much |
+| [i-have-adhd](#i-have-adhd) | 8 (~355) | adopt with notes | When always-on, ~1.8k tokens of rules load at every session start, `/clear` and compact |
 
 ## superpowers
 obra/superpowers @ `22f0b46` · MIT
@@ -108,6 +109,15 @@ JuliusBrussee/caveman @ `a192894`, `skills/` subset: `caveman`, `ultracave`, `me
 - **Honest numbers** (upstream's own, `skills/caveman/README.md`; one run, ten prompts, output length only): `caveman` 3% fewer output tokens than a plain `Answer concisely.` control, inside the noise; `ultracave` 35%; `megacave` 9%. No quality claim. Treat `caveman` as a reading-style preference and `ultracave` as the one that saves tokens.
 - **Not in the subset:** `caveman-commit` and `caveman-review` overlap `senior-pr`. `caveman-compress` runs Python that sends your Markdown files to the Anthropic API. `caveman-setup` and the rest manage upstream's installer and runtime. `caveman-help` still lists the first three, so those references are dead.
 - Overlaps craft-core's `terse` output style. Pick one: `terse` for a whole project, `/caveman` for one session.
+
+## i-have-adhd
+ayghri/i-have-adhd @ `658a9d0` · MIT
+- **What Claude Code loads:** `.claude-plugin/plugin.json`, one skill (`skills/i-have-adhd/SKILL.md`, Markdown only) and `hooks/hooks.json`. Everything else in the repo targets other harnesses (Codex, Copilot, Cursor, Gemini, OpenCode, Pi) or is docs, evals, tests and CI; Claude Code never loads it. `skills vet` flagged curl, subprocess, home-directory writes and installs, all in those files.
+- **Manual by default.** The skill has `disable-model-invocation: true`, so Claude never turns it on by itself. `/i-have-adhd` turns it on for the session; "stop adhd mode" or "normal mode" turns it off.
+- **Hook: opt-in always-on.** `SessionStart` (startup, resume, clear, compact) runs `hooks/always-on.mjs` under Node. It checks for `$CLAUDE_CONFIG_DIR/.i-have-adhd-always` (default `~/.claude`). With no file it prints nothing and exits 0. With the file it prints the SKILL.md body, frontmatter stripped, as session context. It reads two files and writes none, makes no network calls, and exits 0 on any error so it can't block a session. **Verified**: run in Git Bash on Windows against a scratch config folder, with and without the flag.
+- **`skills adhd on|off`** writes or deletes that flag file, so always-on is a per-machine choice: teammates who get `core` from a shared repo stay on demand. It applies wherever the plugin is enabled. `skills add i-have-adhd --global` makes that every project.
+- **Cost:** when on, ~7 KB (~1.8k tokens) of rules at every session start, `/clear` and compact.
+- **Fit:** the rules shape chat replies only. They defer to the harness system prompt and give way for "explain" requests, destructive actions (confirm first) and debug spirals, so they don't fight `senior-pr`, `security-gate` or the deny rules. They overlap craft-core's `terse` output style and `/caveman`. Pick one: ADHD mode when you want next-action-first replies, `terse` or `/caveman` when you only want fewer words.
 
 ## Recommended settings
 These follow from the reviews. `skills add` applies all of them (see README > Safeguards), and `skills remove` takes them out again. They're listed here for anyone installing these plugins without the CLI.
