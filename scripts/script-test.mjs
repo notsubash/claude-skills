@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Fixture tests for the checker scripts that skills run as their verify step:
-// check-adrs.mjs, check-postmortem.mjs, check-test-diff.mjs, gate-scope.mjs. Each gets a good input (exit 0)
-// and a bad one (exit 1, with the expected problems named).
+// check-adrs.mjs, check-postmortem.mjs, check-test-diff.mjs, gate-scope.mjs, eval-stats.mjs, make-review.mjs. Each gets a good
+// input (exit 0) and a bad one (exit 1 or 2, with the expected problems named).
 import { spawnSync, execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,6 +127,51 @@ writeFileSync(join(sg, '.env'), 'DB=postgres://u:p@h/db\n');
 sgit('add', '.env');
 expect('gate-scope: a leaking branch fails', run(SCOPE, [], sg), 1, ['DIRTY', 'authz', 'src/routes/export.ts:1  AWS access key  AKIA', 'src/auth.ts:1  hard-coded credential', 'tracked secret files: .env']);
 expect('gate-scope: no repo', run(SCOPE, [], tmp), 2, ['not a git repository']);
+
+// eval-stats. Expected numbers come from outside the script: published worked examples, or by hand.
+const STATS = S('craft-core/skills/ai-evals/scripts/eval-stats.mjs');
+const table = (p, head, rows) => write(p, `\uFEFF${[head, ...rows].map((r) => r.join(',')).join('\r\n')}\r\n`);
+const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const pf = (fail) => (fail ? 'FAIL' : 'PASS');
+// 25 traces, one disagreement each way, 3 FAILs each: 92% agreement, kappa 0.62.
+table('agree.csv', ['id', 'note', 'a', 'b'], seq(25, (i) => [`T${i}`, '"said ""no"", then\nstopped"', pf(i < 3), pf(i < 2 || i === 3)]));
+expect('eval-stats: agree', run(STATS, ['agree', 'agree.csv', 'a', 'b']), 0, ['23/25, 92.0%', 'kappa: 0.62', 'a FAIL, b PASS (1): T2', 'a PASS, b FAIL (1): T3']);
+// 8 failures become 4 with none broken: p = 2 * 0.5^4 = 0.125.
+table('before.csv', ['id', 'invents'], seq(25, (i) => [i, pf(i < 8)]));
+table('after.csv', ['id', 'invents'], seq(25, (i) => [i, pf(i < 4)]));
+expect('eval-stats: compare', run(STATS, ['compare', 'before.csv', 'after.csv']), 0, ['8 -> 4 of 25', 'fixed (4): 4, 5, 6, 7', 'broken (0): none', 'p = 0.125: could be chance']);
+expect('eval-stats: compare needs the same cases', run(STATS, ['compare', 'before.csv', 'agree.csv']), 2, ['same cases']);
+// The usage example in the paper's repo (p 0.4 of 1000, specificity 0.7, sensitivity 0.9, 200 labels each):
+// its own code gives 0.1667, interval 0.0564 to 0.2627.
+table('judge.csv', ['id', 'human', 'judge'], seq(400, (i) => [i, pf(i < 200), pf(i < 180 || i >= 340)]));
+expect('eval-stats: judge', run(STATS, ['judge', 'judge.csv', 'human', 'judge', '--flagged', '400/1000']), 0, ['180/200, 90.0%', '140/200, 70.0%', 'corrected failure rate 16.7% (95% interval 5.6% to 26.3%)', 'about 37.5% are real']);
+table('useless.csv', ['id', 'human', 'judge'], seq(40, (i) => [i, pf(i < 20), 'PASS']));
+expect('eval-stats: a judge that always passes', run(STATS, ['judge', 'useless.csv', 'human', 'judge', '--flagged', '0/100']), 2, ['0/20, 0.0%', 'no better than chance']);
+// Three cases, two trials each. "a" fails one trial, so it fails; "b" has a crashed check on n.
+table('trials.csv', ['id', 'm', 'n'], [['a', 'PASS', 'PASS'], ['a', 'FAIL', 'PASS'], ['b', 'PASS', 'PASS'], ['b', 'PASS', 'ERROR'], ['c', 'PASS', 'PASS'], ['c', 'PASS', 'PASS']]);
+expect('eval-stats: gate passes', run(STATS, ['rates', 'trials.csv', '--gate', 'm=0.6']), 0, ['m: 2/3 pass', 'at least one passed: 100.0%', '1 gate(s) passed']);
+expect('eval-stats: gates fail', run(STATS, ['rates', 'trials.csv', '--gate', 'm=0.7', '--gate', 'n=0.5']), 1, ['m: 66.7% is below its 70.0% gate', 'n: 1 case(s) have no verdict']);
+
+// A judge that skips real failures must not look better for it: 1 of 2 caught, but 1 of 4 counting the skipped ones.
+table('skips.csv', ['id', 'human', 'judge'], [['a', 'FAIL', 'FAIL'], ['b', 'FAIL', 'PASS'], ['c', 'FAIL', 'UNKNOWN'], ['d', 'FAIL', ''], ['e', 'PASS', 'PASS'], ['f', '', 'FAIL']]);
+expect('eval-stats: judge that skips', run(STATS, ['judge', 'skips.csv', 'human', 'judge']), 0, ['1/2, 50.0%', 'left out above (2): c, d', 'it caught 1/4, 25.0%', '1 row(s) left out: no human']);
+// The same judge in production. By hand, with 40 FAIL (20 caught, 10 missed, 10 skipped) and 50 PASS (5 false alarms):
+// 20 flagged of 100, skipped left out: (0.2 + 0.9 - 1) / (0.9 + 0.667 - 1) = 17.6%; counting them as not flagged: 0.1 / (0.9 + 0.5 - 1) = 25%.
+table('skips2.csv', ['id', 'human', 'judge'], seq(90, (i) => [i, pf(i < 40), i < 20 || i >= 85 ? 'FAIL' : i < 30 ? 'PASS' : i < 40 ? 'UNKNOWN' : 'PASS']));
+expect('eval-stats: correction with skipped traces', run(STATS, ['judge', 'skips2.csv', 'human', 'judge', '--flagged', '20/100']), 0, ['corrected failure rate 17.6%', 'as not flagged: 25.0%']);
+table('ben.csv', ['id', 'm'], [['T0', 'FAIL'], ['T2', 'PASS'], ['T3', 'PASS'], ['X', 'PASS']]);
+expect('eval-stats: agree across two files', run(STATS, ['agree', 'agree.csv:a', 'ben.csv:m']), 0, ['23 id(s) are in only one', 'agreement: 2/3', 'agree.csv:a FAIL, ben.csv:m PASS (1): T2']);
+expect('eval-stats: joining needs unique ids', run(STATS, ['agree', 'trials.csv:m', 'ben.csv:m']), 2, ['appears twice']);
+
+// make-review: trace text can't break out of the page, and the judge's verdict is kept from the reviewer.
+const REVIEW = S('craft-core/skills/ai-evals/scripts/make-review.mjs');
+write('traces.jsonl', '{"id":"T1","answer":"</script><script>alert(1)</script>","judge_verdict":"SECRET-FAIL"}\n{"id":"T2","answer":"ok","judge_verdict":"PASS"}\n');
+expect('make-review: builds a page', run(REVIEW, ['traces.jsonl', '--out', 'r.html', '--modes', 'invents_policy']), 0, ['2 traces', 'left out: judge_verdict']);
+const html = readFileSync(join(tmp, 'r.html'), 'utf8');
+expect('make-review: page is safe and blind', { code: 0, out: [html.includes('</script><script>alert') ? '' : 'inert', html.includes('SECRET-FAIL') ? '' : 'blind', html.includes("default-src 'none'") ? 'offline' : ''].join(' ') }, 0, ['inert', 'blind', 'offline']);
+write('twice.json', '[{"id":1,"a":"x"},{"id":1,"a":"y"}]');
+expect('make-review: duplicate ids', run(REVIEW, ['twice.json']), 2, ['id 1 appears twice']);
+expect('make-review: never overwrites another file', run(REVIEW, ['traces.jsonl', '--out', 'judge.csv']), 2, ["isn't a review page"]);
 
 rmSync(tmp, { recursive: true, force: true });
 if (failed) { console.error(`\n${failed} failed, ${passed} passed`); process.exit(1); }

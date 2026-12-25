@@ -10,13 +10,13 @@
     {
       "name": "core",
       "source": "./plugins/core",
-      "description": "Bundle for every project: craft-core (senior PRs, project docs, product lens, architecture decisions, test integrity, security gate, deepen hook, test guard), ops (incident response, bug triage, observability, dependency updates, releases, maintenance) plus superpowers, Matt Pocock's planning/DDD skills, ponytail and i-have-adhd.",
+      "description": "Bundle for every project: craft-core (senior PRs, project docs, product lens, architecture decisions, test integrity, AI evals, security gate, deepen hook, test guard), ops (incident response, bug triage, observability, dependency updates, releases, maintenance) plus superpowers, Matt Pocock's planning/DDD skills, ponytail and i-have-adhd.",
       "category": "bundle"
     },
     {
       "name": "craft-core",
       "source": "./plugins/craft-core",
-      "description": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, deepen (+ opt-in first-prompt hook), push guard, test guard, terse output style.",
+      "description": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen (+ opt-in first-prompt hook), push guard, test guard, terse output style.",
       "category": "own"
     },
     {

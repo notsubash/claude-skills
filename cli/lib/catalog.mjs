@@ -10,7 +10,7 @@ export function loadMarketplace(repo) {
 // One line each, for lists and the picker. The marketplace description stays the long form.
 export const BLURB = {
   core: 'The everyday stack: craft-core + ops + superpowers + matt-eng + ponytail + i-have-adhd',
-  'craft-core': 'Senior PRs, security gate, docs, product lens, ADRs, honest tests',
+  'craft-core': 'Senior PRs, security gate, docs, product lens, ADRs, honest tests, AI evals',
   ops: 'Incidents, bug triage, observability, deps, releases, maintenance',
   web: 'UI/UX stack: craft-web + stageshow + charles + emil + playwright',
   'craft-web': 'ui-pipeline: critique → demo → unslop → polish → verify',
