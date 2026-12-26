@@ -15,6 +15,7 @@ import { c, sym } from './lib/ui.mjs';
 import { select, multiselect, confirm, isCancel } from './lib/picker.mjs';
 import * as completion from './lib/completion.mjs';
 import * as update from './lib/update.mjs';
+import * as hosts from './lib/hosts.mjs';
 import { loadMarketplace, BLURB, HOOKS, SECTIONS, RECIPES, SCOPES, ownSkills, dependencies, skillsOf, pluginForSkill, includedIn, THIRD_PARTY_SKILLS } from './lib/catalog.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -76,7 +77,7 @@ const adhdAlways = () => existsSync(ADHD_FLAG);
 // ---------- arguments ----------
 const argv = process.argv.slice(2);
 const cmd = argv[0];
-const VALUED = new Set(['dir', 'project', 'source', 'bundle', 'description', 'path', 'sha', 'name', 'scope']);
+const VALUED = new Set(['dir', 'project', 'source', 'bundle', 'description', 'path', 'sha', 'name', 'scope', 'for']);
 const positional = [];
 for (let i = 1; i < argv.length; i++) {
   const a = argv[i];
@@ -371,9 +372,73 @@ function nextSteps(ctx) {
   ui.log(`  ${sym.arrow} restart Claude Code, or run ${c.accent('/reload-plugins')} in an open session`);
 }
 
+// ---------- Codex and Cursor (--for) ----------
+const HOST_LABEL = { codex: 'Codex', cursor: 'Cursor' };
+function hostFromFlags() {
+  if (!argv.includes('--for')) return 'claude';
+  const h = opt('for');
+  if (!hosts.HOSTS.includes(h)) die(`--for must be ${hosts.HOSTS.join(', ')} (got "${h ?? ''}")`);
+  if (h !== 'claude' && ['project', 'local'].includes(scopeFromFlags())) die(`${HOST_LABEL[h]} plugins install for every project on this machine. Drop the scope flag.`);
+  return h;
+}
+// From the home folder: installs are user-wide, and cmd.exe would run a codex.cmd sitting in the current repo.
+const codex = (args, opts) => runSync('codex', args, { cwd: homedir(), ...opts });
+function requireCodex() {
+  if (codex(['--version'], { allowFail: true }).status !== 0) die('Codex is not installed (or not on PATH).\nInstall it: npm i -g @openai/codex   then try again.');
+}
+function hostPlugins(host, { warn = true } = {}) {
+  const { install, skipped } = hosts.expand(REPO, market(), [...new Set(positional.map(resolveName))]);
+  if (warn && skipped.length) ui.warn(`not available for ${HOST_LABEL[host]}: ${skipped.join(', ')} ${c.gray('(third-party, reviewed for Claude Code only)')}`);
+  if (!install.length) die('nothing left to do.');
+  return install;
+}
+async function addToHost(host) {
+  ui.banner(`adding to ${HOST_LABEL[host]} (every project)`);
+  const names = hostPlugins(host);
+  if (host === 'codex') {
+    requireCodex();
+    const source = resolveSource();
+    const known = codex(['plugin', 'marketplace', 'list'], { allowFail: true }).stdout.split(/\r?\n/).some((l) => l.trim().split(/\s+/)[0] === MARKET);
+    if (!known) { codex(['plugin', 'marketplace', 'add', source]); ui.ok(`Marketplace ${c.accent(MARKET)} ready`); }
+    // A local folder is read in place; only Git marketplaces have something to fetch.
+    else if (!existsSync(source)) codex(['plugin', 'marketplace', 'upgrade', MARKET], { allowFail: true });
+    for (const n of names) { codex(['plugin', 'add', `${n}@${MARKET}`]); ui.ok(`Installed ${c.bold(n)}`); }
+  } else {
+    for (const n of names) {
+      let dir;
+      try { dir = hosts.cursorAdd(REPO, n); } catch (e) { die(e.message); }
+      ui.ok(`Installed ${c.bold(n)} ${c.gray(dir)}`);
+    }
+  }
+  ui.blank();
+  if (host === 'codex') {
+    ui.log(`  ${sym.arrow} start a new Codex session`);
+    if (names.includes('craft-core')) ui.log(`  ${sym.arrow} review and trust craft-core's hooks there, to turn on the push and test guards ${c.gray('(Codex skips hooks until you do)')}`);
+  } else {
+    // Cursor also imports what Claude Code has enabled (globally and in the open project), and doesn't merge the two.
+    const twice = names.filter((n) => ALL_SCOPES.some((s) => enabled(ctxFor(s)).includes(n)));
+    if (twice.length) ui.warn(`${twice.join(', ')} ${twice.length > 1 ? 'are' : 'is'} also enabled in Claude Code. Cursor imports Claude Code's plugins, so you'd get those skills twice: undo this, or turn off third-party imports in Cursor's settings.`);
+    ui.log(`  ${sym.arrow} restart Cursor, or run ${c.accent('Developer: Reload Window')}`);
+  }
+  ui.hint(`Update later: skills self-update, then this command again. Undo: skills remove ${names.join(' ')} --for ${host}`);
+}
+async function removeFromHost(host) {
+  ui.banner(`removing from ${HOST_LABEL[host]}`);
+  const names = hostPlugins(host, { warn: false });
+  if (host === 'codex') requireCodex();
+  for (const n of names) {
+    if (host === 'codex') { codex(['plugin', 'remove', `${n}@${MARKET}`]); ui.ok(`Removed ${c.bold(n)}`); continue; }
+    let had;
+    try { had = hosts.cursorRemove(REPO, n); } catch (e) { die(e.message); }
+    if (had) ui.ok(`Removed ${c.bold(n)}`); else ui.warn(`${c.bold(n)} isn't installed in Cursor`);
+  }
+}
+
 // ---------- commands ----------
 async function cmdAdd() {
-  if (!positional.length) die('usage: skills add <plugin|bundle|skill>... [--global | --local] [--dir PATH] [--source github|local|PATH]');
+  if (!positional.length) die('usage: skills add <plugin|bundle|skill>... [--global | --local] [--dir PATH] [--source github|local|PATH] [--for codex|cursor]');
+  const host = hostFromFlags();
+  if (host !== 'claude') return addToHost(host);
   const ctx = ctxFor(scopeFromFlags() || 'project');
   const names = [...new Set(positional.map(resolveName))];
   ui.banner(`adding to ${SCOPES[ctx.scope].label}`);
@@ -399,7 +464,9 @@ function summarize(ctx, added) {
 }
 
 async function cmdRemove() {
-  if (!positional.length) die('usage: skills remove <plugin|bundle>... [--global | --local] [--dir PATH]');
+  if (!positional.length) die('usage: skills remove <plugin|bundle>... [--global | --local] [--dir PATH] [--for codex|cursor]');
+  const host = hostFromFlags();
+  if (host !== 'claude') return removeFromHost(host);
   let scope = scopeFromFlags();
   if (!scope) {
     const where = ALL_SCOPES.filter((s) => positional.some((n) => enabled(ctxFor(s)).includes(n)));
@@ -1003,6 +1070,7 @@ function help() {
   ui.log(`  ${c.bold('Scope')}  ${c.gray('(default: this project, shared)')}`);
   row('--local', 'this project, just me (git-ignored)');
   row('--global', 'every project on this machine');
+  row('--for codex|cursor', 'with add/remove: my plugins in Codex or Cursor');
   ui.blank();
   ui.log(`  ${c.bold('Version')}  ${c.gray(`${VERSION} · skills --version`)}`);
   ui.log(`  ${c.bold('Other')}  ${c.gray('--dir PATH · --source github|local|PATH · --no-safeguards · --yes · --accept-impeccable')}`);

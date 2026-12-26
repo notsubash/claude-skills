@@ -27,6 +27,8 @@ check('skills by prefix, no duplicates', names(['add', '_p']).join(' ') === 'pon
 check('skills by prefix', names(['add', '_de']).join(' ') === 'deepen', names(['add', '_de']));
 check('one scope flag at a time', !names(['add', '--global', '_--']).includes('--local'), names(['add', '--global', '_--']));
 check('flag values', names(['add', '--scope', '_']).join(' ') === 'project local user', names(['add', '--scope', '_']));
+check('--for offers the hosts', names(['add', '--for', '_']).join(' ') === 'claude codex cursor', names(['add', '--for', '_']));
+check('remove --for offers own plugins', names(['remove', '--for', 'cursor', '_']).join(' ') === 'craft-core', names(['remove', '--for', 'cursor', '_']));
 check('remove offers what is enabled in that scope', names(['remove', '--global', '_']).join(' ') === 'ponytail', names(['remove', '--global', '_']));
 check('--bundle offers own plugins', names(['new-skill', 'x', '--bundle', '_']).join(' ') === 'craft-core', names(['new-skill', 'x', '--bundle', '_']));
 check('use takes one scenario, then flags', names(['use', 'everyday', '_'])[0]?.startsWith('--'), names(['use', 'everyday', '_']));
