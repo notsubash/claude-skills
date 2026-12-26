@@ -77,6 +77,8 @@ After any write, run:
 node "${CLAUDE_PLUGIN_ROOT}/skills/architecture-decisions/scripts/check-adrs.mjs" docs/adr
 ```
 
+Outside Claude Code (Codex, Cursor), that path isn't filled in: run the same script from this skill's own `scripts/` folder.
+
 It fails on duplicate or malformed numbers, a missing or invalid status, a `Superseded by` pointing at a missing ADR, broken relative links, and an index out of step with the files. Fix every failure before saying it's done.
 
 ## Reviewing an architecture, design doc or ADR

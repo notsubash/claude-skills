@@ -69,6 +69,8 @@ Run the whole suite and report the exact command and counts, not "tests pass". T
 node "${CLAUDE_PLUGIN_ROOT}/skills/test-integrity/scripts/check-test-diff.mjs"
 ```
 
+Outside Claude Code (Codex, Cursor), that path isn't filled in: run the same script from this skill's own `scripts/` folder.
+
 It compares with where the branch left `main` (pass another base as an argument). It fails on deleted or disabled tests, skips, `.only`, removed assertions, excluded tests, lowered coverage and masked exit codes, and lists changed expected values, swallowed errors, suppressions and possible special-casing for review. Explain every finding to the user; one you can't justify means the change is wrong.
 
 ## Reviewing tests

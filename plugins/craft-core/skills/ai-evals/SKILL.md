@@ -110,6 +110,8 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/ai-evals/scripts/eval-stats.mjs" judge labels
 node "${CLAUDE_PLUGIN_ROOT}/skills/ai-evals/scripts/eval-stats.mjs" compare before.csv after.csv
 ```
 
+Outside Claude Code (Codex, Cursor), that path isn't filled in: run the same script from this skill's own `scripts/` folder.
+
 `make-review.mjs` turns traces (JSONL, JSON or CSV with an `id`) into one offline page: pass, fail or unresolved by keyboard, a note, export to CSV. Add `--modes invents_policy,wrong_order` to label against the rubric. It leaves out fields that look like a verdict and says which. The page holds the traces, so keep it private if they are.
 
 `eval-stats.mjs` reads a CSV with an `id` and one PASS/FAIL column per failure mode; repeat the id for repeated trials. `agree` and `judge` also join two files: `agree asha.csv:invents_policy ben.csv:invents_policy`. It gives intervals, kappa, exact p-values and the ids to read. Use its numbers rather than working them out yourself.
