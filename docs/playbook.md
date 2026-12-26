@@ -175,12 +175,15 @@ AI engineering is ordinary engineering with a few sharp edges: APIs change month
 | 1. Is an LLM even the right tool? | "Is an LLM feature worth it here vs rules or search? Here's the use case…" | `product-lens`. Include "do nothing" and a non-LLM option |
 | 2. Pick model and provider, RAG vs fine-tune vs long context, which vector store | "Write an ADR: RAG with pgvector vs long-context prompting" | `architecture-decisions`. Make cost per request and p95 latency drivers, not just quality |
 | 3. Get the SDK right | "Using the OpenAI Agents SDK, current version, how do handoffs work? Use context7." For Claude, Claude Code's built-in `claude-api` skill covers model IDs, caching and tool use | `context7-mcp` |
-| 4. Evals before prompt-tweaking | "Add tests for the extraction prompt: a fixed set of inputs with expected outputs, and assertions that would fail if the prompt regressed" | `test-integrity`. Real expected values, not "output is non-empty". Mock the LLM only in unit tests of the code around it |
+| 4. Find out how it fails | "Help me evaluate this support bot. Here are 50 traces" | `ai-evals`: it builds a local page, you read the first traces there and note what's wrong, it groups and counts the failures, then picks the cheapest check for each. Unit tests for the code *around* the model stay with `test-integrity` |
+| 4b. Every prompt, retrieval or model change | "Did the new prompt help? Before and after results are in evals/" | `ai-evals`: fixed and broken cases, an exact p-value, and whether the difference could be luck |
+| 4c. It reads untrusted text or takes actions | "Red-team our agent before launch" | `ai-evals`: injection, leaks and over-refusal cases, scored with usefulness beside safety. `security-gate` still covers the code |
 | 5. Observability | "Add tracing and cost logging to the agent loop" | `observability`: one wide event per call, with model, tokens, latency, cost and outcome |
 | 6. Ship behind a flag | "Plan the rollout" | `release`: progressive rollout with rollback triggers. Prompts are code, so version them |
 
 **Watch out:**
 - **Never paste API keys, customer data or proprietary prompts into a context7 query.**
+- **Don't let Claude label its own ground truth.** `ai-evals` marks labels it proposes as `draft`. A judge checked only against those has been checked against nothing.
 - An eval that calls the live model is slow and costs money. Keep a small deterministic suite in CI and a bigger one you run by hand.
 - `security-gate` catches committed keys. Run it before every push on AI projects, since `.env` mistakes are common there.
 
@@ -277,7 +280,7 @@ Other budget levers: keep CLAUDE.md lean (`project-docs`), and check its size wi
 ## Rules of thumb
 
 1. **Scope follows ownership.** Your repo → shared. Someone else's → just me (`--local`). Every project → global.
-2. **One owner per request.** If two skills seem to fit, the "Not for" line in each description decides. Flaky tests → `test-integrity`. Outages → `incident-response`. Build vs buy → `architecture-decisions`.
+2. **One owner per request.** If two skills seem to fit, the "Not for" line in each description decides. Flaky tests → `test-integrity`. LLM output quality → `ai-evals`. Outages → `incident-response`. Build vs buy → `architecture-decisions`.
 3. **Name the version** whenever a library is involved. That's what makes context7 worth having.
 4. **Keep context7 queries generic in private repos.** Library questions yes; their code no.
 5. **caveman is for your eyes only.** Off for incidents, reviews and anything shared.

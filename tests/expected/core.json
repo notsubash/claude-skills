@@ -9,6 +9,7 @@
     "superpowers"
   ],
   "skills": [
+    "craft-core:ai-evals",
     "craft-core:architecture-decisions",
     "craft-core:deepen",
     "craft-core:product-lens",

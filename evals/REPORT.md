@@ -8,6 +8,7 @@ Claude Code 2.1.328, run 2026-11-19, 2/3 runs per case and arm, list-price cost 
 
 | Skill | Trigger | No-trigger | Task with | Task without | Δ |
 |---|---|---|---|---|---|
+| ai-evals | 100% (15/15) | 100% (12/12) | 1.00 | 0.33 | +0.67 |
 | architecture-decisions | 100% (9/9) | 100% (9/9) | 1.00 | 0.67 | +0.33 |
 | bug-triage · ops | not run | not run | not run | not run | - |
 | deepen | n/a (manual only) | 100% (6/6) | 1.00 | 0.00 | +1.00 |
@@ -33,6 +34,7 @@ Claude Code 2.1.328, run 2026-11-19, 2/3 runs per case and arm, list-price cost 
 
 ## Notes
 
+- **ai-evals was added later**, run separately on 2026-12-25 (3 runs per case and arm, list-price $5.21, Claude Code 2.1.328). Its row was merged in by hand. `task-1` (a before/after comparison graded by a weak judge) scored 1.00 in both arms, so it shows nothing about the skill: the base model already sees that 94% agreement hides a judge catching 2 of 7 failures. `task-2` (asked for a 1 to 10 judge prompt) and `task-3` (review a buggy eval runner and its "injection-proof" claim) scored 1.00 with the skill and 0.00 without. `task-3` is the less settled one: an earlier wording of the description loaded the skill in only 1 of 3 runs, so the description was widened to name eval code and results, and in the round before this one the no-skill arm passed 1 of 3. The description was tuned against these cases, and the criteria were written by the skill's author and follow its advice, so read the delta as "changes the approach", not "proven better". The cases don't run the bundled scripts. `scripts/script-test.mjs` covers those, and two hand-run sessions on synthetic files (one of labels, one of traces) used them as intended.
 - **architecture-decisions was added later**, run separately on 2026-11-21 (3 runs per case and arm, list-price $3.53, Claude Code 2.1.328). Its row was merged in by hand. Per case: `task-1` (choose a job queue and draft the ADR) scored 1.00 with the skill and 0.33 without, every run. Without the skill, the base model chose the same option (a Postgres-backed queue), and the judge failed all three runs. The judge doesn't give per-criterion reasons. The visible difference is length: the no-skill ADRs were 7.6k to 8.4k characters, about three pages, against the one-page criterion. `task-2` (review a weak microservices ADR) scored 1.00 in both arms, so the base model already reviews well and the skill's value is in writing the decision, not critiquing it.
 - **Not run yet** (cases exist, no results): all five ops skills, the new incident-response and test-integrity skills, and the Manim-based task cases `figure-check-task-2` and `human-voice-task-2`. The table shows results only where a `claude plugin eval --json` run exists. Run them with the CI `evals` workflow (`workflow_dispatch`, evals: true) or locally, then regenerate the rows.
 - **oss-portfolio was removed** (2026-11-21), so its row is gone. Its earlier result (trigger 6/6, no-trigger 6/6, task Δ +0.33) is in the git history.

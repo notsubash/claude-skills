@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/notsubash/claude-skills/actions/workflows/ci.yml"><img src="https://github.com/notsubash/claude-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/skills-17_own_·_43_pinned-f5a623" alt="skills">
+  <img src="https://img.shields.io/badge/skills-18_own_·_43_pinned-f5a623" alt="skills">
   <img src="https://img.shields.io/badge/Claude_Code-%E2%89%A5_2.1.300-1b1e24" alt="Claude Code ≥ 2.1.300">
   <img src="https://img.shields.io/badge/runs_on-Windows_·_macOS_·_Linux-1b1e24" alt="Windows, macOS and Linux">
 </p>
@@ -158,7 +158,7 @@ skills info <name>    # one plugin or skill: its skills, hooks, safeguards, pin,
 
 | Bundle | Brings | Skills |
 |---|---|---|
-| **core** | craft-core + ops + [superpowers](https://github.com/obra/superpowers) + [matt-eng](https://github.com/mattpocock/skills) + [ponytail](https://github.com/DietrichGebert/ponytail) + [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 43 |
+| **core** | craft-core + ops + [superpowers](https://github.com/obra/superpowers) + [matt-eng](https://github.com/mattpocock/skills) + [ponytail](https://github.com/DietrichGebert/ponytail) + [i-have-adhd](https://github.com/ayghri/i-have-adhd) | 44 |
 | **web** | craft-web + [stageshow](https://github.com/benjitaylor/skills) + [charles-design](https://github.com/LemonFace0309/charles-skills) + [emil-design-eng](https://github.com/emilkowalski/skills) + [playwright-cli](https://github.com/microsoft/playwright-cli). [impeccable](https://github.com/pbakaus/impeccable) is opt-in | 6 |
 | **security** | Anthropic's [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) hooks + Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill) | 1 + hooks |
 
@@ -166,7 +166,7 @@ skills info <name>    # one plugin or skill: its skills, hooks, safeguards, pin,
 
 | Plugin | Skills |
 |---|---|
-| **craft-core** | senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, deepen + the first-prompt hook, the push guard, the test guard and the `terse` output style |
+| **craft-core** | senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen + the first-prompt hook, the push guard, the test guard and the `terse` output style |
 | **ops** | incident-response, bug-triage, observability, dep-upgrade, release, maintenance-routine |
 | **craft-web** | ui-pipeline |
 | **oss** | oss-contribute |
@@ -185,6 +185,7 @@ Skills trigger on their own when what you type matches their description. These 
 | **project-docs** · craft-core | Interviews you, then writes only the docs the project needs: lean CLAUDE.md, PRODUCT.md, decision log + ADRs, glossary, backlog, a `verify` skill; proposes deny rules, hooks or CI checks for rules that must hold | "set up the docs", "create a CLAUDE.md", "our CLAUDE.md is bloated" |
 | **architecture-decisions** · craft-core | Door size → at most three measurable drivers → options incl. keep-what-exists → spike → one-page ADR with a confirmation check (fitness function) and revisit triggers; design docs, superseding, ADR review. `check-adrs.mjs` validates the folder | "Postgres queue or Redis?", "write an ADR", "design doc for splitting the monolith", "review this ADR" |
 | **test-integrity** · craft-core | Tests that would catch a real bug: public behavior, real dependencies, independent expected values, a failing test before every fix, proof each test can fail. Failing tests get fixed in the code, never by skipping, loosening or special-casing them. `check-test-diff.mjs` checks the branch | "add tests for X", "get CI green", "make the tests pass", "are these tests any good?" |
+| **ai-evals** · craft-core | Read real outputs → name and count the failure modes → a pass/fail rubric people agree on → the cheapest check that works (code before LLM judge) → judges checked against human labels → compare versions case by case. Covers classifiers to agents, red-teaming, model swaps, CI gates and production. `make-review.mjs` builds an offline page for labeling traces by keyboard; `eval-stats.mjs` does the math: intervals, kappa, judge correction, exact p-values | "how do I evaluate this chatbot?", "can we trust this LLM judge?", "did the new prompt help?", "red-team our agent", "add evals to CI" |
 | **security-gate** · craft-core | `gate-scope.mjs` scopes the diff and scans added lines for secrets; then one fresh reviewer per concern (authz, injection, crypto, infra), with proof for every finding and every dismissal; writes a CLEARED/BLOCKED report the push guard checks | "security check before I push", "clear this branch", "run the gate" |
 | **senior-pr** · craft-core | Flags changes outside what was asked, then one focused conventional commit per logical change, and a PR body with what, why, risk and how it was tested | "commit this", "raise a PR", "give the PR body", "make this PR senior" |
 | **incident-response** · ops | Declare → severity → roles → mitigate first (rollback, flag off) → status updates on a cadence → handoff → blameless postmortem with sourced timeline and owned, ticketed actions. `check-postmortem.mjs` validates it | "checkout is down", "we're getting 500s since the deploy", "status page update", "write the postmortem" |
@@ -214,6 +215,7 @@ Skills trigger on their own when what you type matches their description. These 
 | 3. **Document** | `project-docs` |
 | 4. **Plan** | superpowers `brainstorming` → `writing-plans`, or `to-spec` → `to-tickets` |
 | 5. **Build** | `test-integrity` (with the test guard hook), `test-driven-development`, `subagent-driven-development`, `domain-modeling`, `codebase-design`, ponytail, `context7` for any library API |
+| 5b. **Build with LLMs** | `ai-evals` before and after every prompt, retrieval or model change |
 | 6. **UI** | `ui-pipeline` (impeccable if installed → stageshow → charles-unslop → emil-design-eng → playwright-cli) |
 | 7. **Ship** | `security-gate` → push guard on `git push` / `gh pr create` → `senior-pr` |
 | 8. **Release** | `release` |
