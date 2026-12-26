@@ -4,6 +4,8 @@ What changed for people who use `skills`. Newest first. Each version is a git ta
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-26
+
 ### Added
 
 - **Codex and Cursor.** `skills add <name> --for codex` or `--for cursor` installs my own plugins there, for every project on the machine; `skills remove <name> --for ...` undoes it. Bundles install the plugins of mine in them and name the third-party ones they leave out. The push and test guards run in both, within what each allows: Codex hooks can't ask first (set `CRAFT_TEST_GUARD=enforce` to block), and the Cursor test guard covers shell commands, not file edits. See [Codex and Cursor](README.md#codex-and-cursor).
@@ -89,6 +91,7 @@ The first release.
 - Own bundles: **core**, **craft-core** (senior PRs, security gate, project docs, product lens, deepen), **craft-web**, **web**, **security**, **oss**, **writing** and **ops**.
 - Pinned third-party plugins: superpowers, matt-eng, ponytail, security-guidance, security-audit, skill-creator, playwright-cli, impeccable, stageshow, charles-design and emil-design-eng.
 
+[1.0.3]: https://github.com/notsubash/claude-skills/releases/tag/v1.0.3
 [1.0.2]: https://github.com/notsubash/claude-skills/releases/tag/v1.0.2
 [1.0.1]: https://github.com/notsubash/claude-skills/releases/tag/v1.0.1
 [1.0.0]: https://github.com/notsubash/claude-skills/releases/tag/v1.0.0

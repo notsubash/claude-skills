@@ -1,6 +1,6 @@
 {
   "name": "oss",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Open-source contribution flow: fork, scope an issue, test-first fix, PR in the project's conventions.",
   "author": {
     "name": "Subash Pandey",

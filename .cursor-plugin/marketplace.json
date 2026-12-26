@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Personal agent skills: PRs, security, decisions, tests, AI evals, ops, UI and writing.",
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "plugins": [
     {
