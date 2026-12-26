@@ -1,0 +1,23 @@
+{
+  "name": "craft-core",
+  "version": "1.0.2",
+  "description": "My own core skills and hooks: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen (its first-prompt hook is opt-in), the push guard and test guard hooks. No dependencies.",
+  "author": {
+    "name": "Subash Pandey",
+    "url": "https://github.com/notsubash"
+  },
+  "repository": "https://github.com/notsubash/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "craft"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Craft Core",
+    "shortDescription": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen (+ opt-in first-prompt hook), push guard, test guard.",
+    "developerName": "Subash Pandey",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/notsubash/claude-skills"
+  }
+}

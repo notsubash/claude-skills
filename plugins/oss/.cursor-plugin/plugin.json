@@ -1,0 +1,16 @@
+{
+  "name": "oss",
+  "version": "1.0.2",
+  "description": "Open-source contribution flow: fork, scope an issue, test-first fix, PR in the project's conventions.",
+  "author": {
+    "name": "Subash Pandey",
+    "url": "https://github.com/notsubash"
+  },
+  "repository": "https://github.com/notsubash/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "craft",
+    "bundle"
+  ],
+  "skills": "./skills/"
+}

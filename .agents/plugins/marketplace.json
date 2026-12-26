@@ -1,0 +1,68 @@
+{
+  "name": "craft",
+  "interface": {
+    "displayName": "Craft"
+  },
+  "plugins": [
+    {
+      "name": "craft-core",
+      "source": {
+        "source": "local",
+        "path": "./plugins/craft-core"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "craft-web",
+      "source": {
+        "source": "local",
+        "path": "./plugins/craft-web"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "oss",
+      "source": {
+        "source": "local",
+        "path": "./plugins/oss"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "writing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/writing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

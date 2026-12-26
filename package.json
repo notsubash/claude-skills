@@ -12,7 +12,9 @@
     "node": ">=22"
   },
   "files": [
+    ".agents/",
     ".claude-plugin/",
+    ".cursor-plugin/",
     "bin/",
     "cli/",
     "plugins/",
