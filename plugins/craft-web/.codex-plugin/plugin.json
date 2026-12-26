@@ -1,0 +1,22 @@
+{
+  "name": "craft-web",
+  "version": "1.0.2",
+  "description": "My own UI skill: ui-pipeline. No dependencies.",
+  "author": {
+    "name": "Subash Pandey",
+    "url": "https://github.com/notsubash"
+  },
+  "repository": "https://github.com/notsubash/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "craft"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Craft Web",
+    "shortDescription": "My own UI skill, no dependencies: ui-pipeline.",
+    "developerName": "Subash Pandey",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/notsubash/claude-skills"
+  }
+}

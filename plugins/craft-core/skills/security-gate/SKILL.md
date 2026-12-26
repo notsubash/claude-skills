@@ -13,6 +13,8 @@ The gate answers one question for one commit: **is it safe to ship this diff?** 
 node "${CLAUDE_PLUGIN_ROOT}/skills/security-gate/scripts/gate-scope.mjs"   # or pass a base: ... gate-scope.mjs origin/develop
 ```
 
+Outside Claude Code (Codex, Cursor), that path isn't filled in: run the same script from this skill's own `scripts/` folder.
+
 It prints the base and head, whether the working tree is dirty (the verdict then covers committed code only; say so), which review passes the changed files need, and a secret scan of every added line. Exit 1 means secrets in added lines or a tracked `.env`/key file; exit 2 means it couldn't scope, and you never clear a diff you couldn't scope. With no git repo (a pasted diff), scope from the diff by hand: the same passes, the same secret patterns.
 
 ## 2. Checks, in order

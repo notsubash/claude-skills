@@ -1,0 +1,37 @@
+{
+  "name": "craft",
+  "owner": {
+    "name": "Subash Pandey"
+  },
+  "metadata": {
+    "description": "Personal agent skills: PRs, security, decisions, tests, AI evals, ops, UI and writing.",
+    "version": "1.0.2"
+  },
+  "plugins": [
+    {
+      "name": "craft-core",
+      "source": "plugins/craft-core",
+      "description": "My own core skills and hooks, no dependencies: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen (+ opt-in first-prompt hook), push guard, test guard."
+    },
+    {
+      "name": "craft-web",
+      "source": "plugins/craft-web",
+      "description": "My own UI skill, no dependencies: ui-pipeline."
+    },
+    {
+      "name": "oss",
+      "source": "plugins/oss",
+      "description": "Open-source contribution flow: fork, scope an issue, test-first fix, PR in the project's conventions."
+    },
+    {
+      "name": "writing",
+      "source": "plugins/writing",
+      "description": "Writing in your own voice, and a figure check that recomputes every number you publish."
+    },
+    {
+      "name": "ops",
+      "source": "plugins/ops",
+      "description": "Running an app after launch: incident response and postmortems, bug triage, observability, dependency updates with a 7-day supply-chain cooldown, releases, and a scheduled maintenance routine."
+    }
+  ]
+}

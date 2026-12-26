@@ -10,7 +10,7 @@ Readers spot AI text in a sentence. The fix isn't a list of banned words. It's w
 ## 1. Gather
 
 - **The source of truth.** Read the repo, the README, the commits, the video script, whatever the text is about. Note the facts you'll use: numbers, names, APIs, dates.
-- **The user's voice.** Read `${CLAUDE_PLUGIN_ROOT}/skills/human-voice/voice/` (samples the user has written) if it has files, plus anything the user pastes. Note the sentence length, the openings, punctuation habits, how formal they are, and the words they actually use.
+- **The user's voice.** Read `${CLAUDE_PLUGIN_ROOT}/skills/human-voice/voice/` (this skill's own `voice/` folder: samples the user has written) if it has files, plus anything the user pastes. Note the sentence length, the openings, punctuation habits, how formal they are, and the words they actually use.
 - **The constraint.** Word or character limit, audience, platform, and the question being answered, word for word.
 
 If there are no voice samples, ask for one or two things the user wrote themselves before drafting anything over 100 words.

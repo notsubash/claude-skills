@@ -10,13 +10,14 @@ import { homedir } from 'node:os';
 export const SHELLS = ['bash', 'zsh', 'fish', 'powershell'];
 
 const SCOPE = { '--global': 'every project on this machine', '--local': 'this project, just me', '--shared': 'this project, committed', '--scope': 'project, local or user' };
+const FOR = { '--for': 'claude, codex or cursor' };
 const DIR = { '--dir': 'act on another folder' };
 const INSTALL = { '--source': 'github, local or a PATH', '--no-safeguards': 'skip third-party safeguards', '--yes': 'don\'t ask' };
 
 // name: [description, flags, positional kind, how many positionals (Infinity = many)]
 const COMMANDS = {
-  add: ['install a plugin, bundle or skill', { ...SCOPE, ...DIR, ...INSTALL, '--accept-impeccable': 'allow impeccable\'s binary hooks' }, 'installable', Infinity],
-  remove: ['uninstall and prune unused deps', { ...SCOPE, ...DIR, '--yes': 'don\'t ask' }, 'enabled', Infinity],
+  add: ['install a plugin, bundle or skill', { ...SCOPE, ...DIR, ...INSTALL, ...FOR, '--accept-impeccable': 'allow impeccable\'s binary hooks' }, 'installable', Infinity],
+  remove: ['uninstall and prune unused deps', { ...SCOPE, ...DIR, ...FOR, '--yes': 'don\'t ask' }, 'enabled', Infinity],
   use: ['install a scenario recipe', { ...SCOPE, ...DIR, ...INSTALL }, 'recipe', 1],
   adhd: ['ADHD mode in every session, or on demand', {}, 'adhd', 1],
   list: ['everything, with what\'s enabled where', DIR, null, 0],
@@ -32,7 +33,7 @@ const COMMANDS = {
   help: ['show commands', {}, null, 0],
 };
 const ALIASES = { ls: 'list', install: 'add', rm: 'remove', uninstall: 'remove', show: 'info', pick: null };
-const VALUED = new Set(['--dir', '--project', '--source', '--bundle', '--description', '--path', '--sha', '--name', '--scope']);
+const VALUED = new Set(['--dir', '--project', '--source', '--bundle', '--description', '--path', '--sha', '--name', '--scope', '--for']);
 const SCOPE_FLAGS = ['--global', '-g', '--user', '--local', '--just-me', '--shared', '--scope'];
 
 // data: { plugins: [{name, blurb, own}], skills: [{name, plugin}], recipes: [{id, title}], enabled: (scope|null) => [name] }
@@ -54,6 +55,7 @@ export function complete(words, data) {
 
   if (prev.length > 1 && VALUED.has(last)) {
     if (last === '--scope') return match([['project', 'shared'], ['local', 'just me'], ['user', 'global']]);
+    if (last === '--for') return match([['claude', 'Claude Code (default)'], ['codex', 'Codex, every project'], ['cursor', 'Cursor, every project']]);
     if (last === '--source') return match([['github', 'the published marketplace'], ['local', 'this clone']]);
     if (last === '--bundle') return match(data.plugins.filter((p) => p.own).map((p) => [p.name, p.blurb]));
     return []; // --dir, --path, free text: the shell falls back to file names
@@ -72,6 +74,8 @@ export function complete(words, data) {
       args = data.plugins.map((p) => [p.name, p.blurb]);
       // Skills only once you've typed something: there are dozens, and plugins are what you usually mean.
       if (cur) args.push(...data.skills.map((s) => [s.name, `skill in ${s.plugin}`]));
+    } else if (kind === 'enabled' && ['codex', 'cursor'].includes(rest[rest.indexOf('--for') + 1])) {
+      args = data.plugins.filter((p) => p.own).map((p) => [p.name, p.blurb]); // what's enabled is only known for Claude Code
     } else if (kind === 'enabled') {
       const scope = rest.includes('--global') || rest.includes('-g') || rest.includes('--user') ? 'user'
         : rest.includes('--local') || rest.includes('--just-me') ? 'local' : rest.includes('--shared') ? 'project' : null;

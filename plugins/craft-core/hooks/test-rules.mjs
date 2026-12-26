@@ -99,6 +99,34 @@ export function compareFile(path, oldText, newText) {
   return [];
 }
 
+// Codex edits files with one patch for all of them (*** Update File, *** Delete File, *** Move to).
+export function comparePatch(patch) {
+  const out = [];
+  let file = null;
+  const flush = () => {
+    if (!file) return;
+    const { path, op, moved, before, after } = file;
+    file = null;
+    if (!(isTestFile(path) || isTestConfig(path)) || op === 'Add') return;
+    if (op === 'Delete') { if (isTestFile(path)) out.push({ kind: 'delete', level: 'weaken', msg: `deletes a test file: ${path}` }); return; }
+    if (moved && isTestFile(path) && !isTestFile(moved)) out.push({ kind: 'rename', level: 'weaken', msg: `moves a test where the runner won't find it: ${path} → ${moved}` });
+    out.push(...compareFile(path, before.join('\n'), after.join('\n')));
+  };
+  for (const line of String(patch ?? '').split(/\r?\n/)) {
+    const head = line.match(/^\*\*\* (Add|Update|Delete) File: (.+)$/);
+    if (head) { flush(); file = { op: head[1], path: head[2].trim(), before: [], after: [] }; continue; }
+    if (!file) continue;
+    const move = line.match(/^\*\*\* Move to: (.+)$/);
+    if (move) file.moved = move[1].trim();
+    else if (line.startsWith('*** ') || line.startsWith('@@')) continue;
+    else if (line[0] === '-') file.before.push(line.slice(1));
+    else if (line[0] === '+') file.after.push(line.slice(1));
+    else { file.before.push(line.slice(1)); file.after.push(line.slice(1)); }
+  }
+  flush();
+  return out;
+}
+
 // Suppressions added to source code (not tests): often how a failing check gets "fixed".
 export function sourceSuppressions(addedLines) {
   const f = [];

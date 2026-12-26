@@ -75,6 +75,8 @@ Required for SEV1/2, data loss, manual on-call intervention, slow detection, or 
 node "${CLAUDE_PLUGIN_ROOT}/skills/incident-response/scripts/check-postmortem.mjs" <postmortem.md>
 ```
 
+Outside Claude Code (Codex, Cursor), that path isn't filled in: run the same script from this skill's own `scripts/` folder.
+
 It fails on missing sections, an untimestamped timeline, missing time to detect or mitigate, action items without owner, ticket, due date or type, leftover placeholders, and blame language. Fix everything it reports or explain why a finding doesn't apply.
 
 ## Output

@@ -58,6 +58,8 @@ jobs:
         run: |
           node scripts/hook-test.mjs
           node scripts/script-test.mjs
+      - name: Codex and Cursor (--for cursor, hook formats)
+        run: node scripts/host-test.mjs
       - name: Repo rules (pins, reviews, skill frontmatter, eval coverage)
         run: node scripts/ci-check.mjs
       - name: Install core into an empty project, check the exact skill set, uninstall, check git diff is empty

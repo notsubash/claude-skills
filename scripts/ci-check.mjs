@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -94,6 +95,10 @@ for (const f of existsSync(wf) ? readdirSync(wf) : []) {
     if (!/@[0-9a-f]{40}$/.test(action)) err(`.github/workflows/${f}: ${action} must be pinned to a full commit SHA (add "# vX.Y.Z" after it)`);
   }
 }
+
+// 6. The Codex and Cursor manifests match the Claude Code ones they're generated from.
+const hosts = spawnSync(process.execPath, [join(REPO, 'scripts', 'host-manifests.mjs'), '--check'], { encoding: 'utf8' });
+if (hosts.status !== 0) err(`Codex/Cursor manifests: ${hosts.stderr.trim()}`);
 
 if (errors.length) { console.error(errors.map((e) => `FAIL ${e}`).join('\n')); process.exit(1); }
 console.log(`ok  ${market.plugins.length} marketplace entries, ${reviewed.size} pinned third-party reviews, ${skillCount} own skills with eval coverage`);
