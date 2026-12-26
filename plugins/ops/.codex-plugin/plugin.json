@@ -1,6 +1,6 @@
 {
   "name": "ops",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Running an app after launch: incident response and postmortems, bug triage, observability, dependency updates with a supply-chain cooldown, releases, and a scheduled maintenance routine.",
   "author": {
     "name": "Subash Pandey",

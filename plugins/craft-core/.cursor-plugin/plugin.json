@@ -1,6 +1,6 @@
 {
   "name": "craft-core",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "My own core skills and hooks: senior-pr, security-gate, project-docs, product-lens, architecture-decisions, test-integrity, ai-evals, deepen (its first-prompt hook is opt-in), the push guard and test guard hooks. No dependencies.",
   "author": {
     "name": "Subash Pandey",
