@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "One entry per third-party plugin in .claude-plugin/marketplace.json. CI fails if the two disagree on name or SHA. Full findings: third_party/REVIEW.md. Bump a SHA only with a fresh review: see README > Update a pinned third-party skill safely.",
+  "note": "One entry per third-party plugin in .claude-plugin/marketplace.json. CI fails if the two disagree on name or SHA. Full findings: third_party/REVIEW.md. Bump a SHA only with a fresh review: see CONTRIBUTING.md > Update a pinned third-party skill.",
   "plugins": [
     {
       "name": "superpowers",

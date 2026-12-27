@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Renders the README art: assets/banner.svg and assets/demo.svg (an animated terminal
-// replay of the `skills` picker). Plain SVG + CSS keyframes, which GitHub animates.
-// Re-run after changing the CLI's look: node scripts/readme-assets.mjs
+// Renders the README art: assets/banner.svg, assets/demo.svg (an animated terminal replay of the
+// `skills` picker) and assets/guards.svg (the guards at work). Plain SVG + CSS keyframes, which
+// GitHub animates. Re-run after changing the CLI's look, a guard's message or craft-core's skills:
+// node scripts/readme-assets.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BLURB, ownSkills } from '../cli/lib/catalog.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(REPO, 'assets');
@@ -21,7 +23,35 @@ function text(lines, x, y, lh, size = 14) {
   return lines.map((l, i) => `<text x="${x}" y="${y + i * lh}" font-size="${size}" xml:space="preserve">${l.map(([t, col, b]) => `<tspan fill="${col}"${b ? ' font-weight="700"' : ''}>${esc(t)}</tspan>`).join('')}</text>`).join('\n');
 }
 
+// A terminal window that steps through frames ({ d: seconds, lines }) and loops.
+// With reduced motion it shows the last frame, so that one has to tell the whole story.
+function terminal({ file, title, label, frames }) {
+  const W = 920, LH = 20, TOP = 64, H = TOP + Math.max(...frames.map((f) => f.lines.length)) * LH + 28;
+  const total = frames.reduce((a, f) => a + f.d, 0);
+  let t = 0;
+  const css = [], groups = [];
+  frames.forEach((f, i) => {
+    const s = (t / total) * 100, e = ((t + f.d) / total) * 100; t += f.d;
+    const last = i === frames.length - 1;
+    css.push(`@keyframes f${i}{0%{opacity:${i === 0 ? 1 : 0}}${i ? `${s.toFixed(3)}%{opacity:1}` : ''}${last ? '' : `${e.toFixed(3)}%{opacity:0}`}100%{opacity:${last ? 1 : 0}}}.f${i}{animation:f${i} ${total.toFixed(2)}s step-end infinite}`);
+    groups.push(`<g class="f f${i}">${text(f.lines, 28, TOP, LH)}</g>`);
+  });
+  writeFileSync(join(OUT, file), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<style>.f{opacity:0}.f${frames.length - 1}{opacity:1}text{font-family:${MONO}}${css.join('')}@media (prefers-reduced-motion:reduce){.f{animation:none!important;opacity:0}.f${frames.length - 1}{opacity:1}}</style>
+<rect width="${W}" height="${H}" rx="12" fill="${K.bg}"/>
+<rect width="${W}" height="38" rx="12" fill="${K.bar}"/><rect y="26" width="${W}" height="12" fill="${K.bar}"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" fill="${K.gray}" font-family="${MONO}">${esc(title)}</text>
+${groups.join('\n')}
+</svg>
+`);
+  return `assets/${file} (${frames.length} frames, ${total.toFixed(1)}s loop)`;
+}
+
 // ---------- demo ----------
+// Counts, names and blurbs come from the catalog, so a new skill only needs a re-run.
+const CORE = ownSkills(REPO, 'craft-core').map((s) => s.name);
+const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const P = [`~/work/acme-api `, K.cyan];
 const prompt = (typed, cursor = true) => line(P, ['$ ', K.dim], [typed, K.fg], ...(cursor ? [['▍', K.amber]] : []));
 const head = [
@@ -61,14 +91,14 @@ const on = ['◉ ', K.green], off = ['○ ', K.gray];
 const pickRows = (checked) => [
   q('Plugins for this project (just me)', 'space toggle · enter confirm · esc cancel'),
   line(['  BUNDLES', K.gray]),
-  row(false, off, 'core', 'The everyday stack: craft-core + ops + superpowers + …'),
-  row(false, off, 'web', 'UI/UX stack: craft-web + stageshow + charles + emil + …'),
+  row(false, off, 'core', clip(BLURB.core, 80)),
+  row(false, off, 'web', clip(BLURB.web, 80)),
   line(['  MY PLUGINS', K.gray]),
-  row(true, checked ? on : off, 'craft-core', 'Senior PRs, security gate, project docs, product lens, deepen'),
-  row(false, off, 'ops', 'Bug triage, observability, dependency updates, releases'),
-  row(false, off, 'oss', 'Contribute upstream the maintainers\' way'),
+  row(true, checked ? on : off, 'craft-core', clip(BLURB['craft-core'], 80)),
+  row(false, off, 'ops', clip(BLURB.ops, 80)),
+  row(false, off, 'oss', clip(BLURB.oss, 80)),
   line(),
-  line(['    skills   ', K.gray], 'deepen, product-lens, project-docs, security-gate, senior-pr'),
+  line(['    skills   ', K.gray], clip(CORE.join(', '), 88)),
   line(['    hooks    ', K.yellow], ['push guard + test guard + deny rules for .env, resets, merges', K.fg]),
   line(),
   line(['  selected: ', K.gray], checked ? ['craft-core', K.green] : ['nothing', K.gray]),
@@ -82,7 +112,7 @@ const answered2 = [...answered, done('Install where?', 'this project (just me)')
 const plan = [
   ...answered2, done('Plugins for this project (just me)', 'craft-core'), line(),
   line(['  Plan', K.white, true], [' · this project (just me)', K.gray]),
-  line(['  + ', K.green], ['craft-core', K.white, true], [' 5 skills · has hooks', K.gray]),
+  line(['  + ', K.green], ['craft-core', K.white, true], [` ${CORE.length} skills · has hooks`, K.gray]),
   line(), line(['? ', K.amber], ['Apply?', K.white, true], [' (Y/n) ', K.gray], ['yes', K.green]), line(),
 ];
 const installing = [...plan, line(['  ⠹ ', K.amber], 'Installing ', ['craft-core', K.white, true])];
@@ -90,7 +120,7 @@ const finished = [
   ...plan,
   line(['  ✔ ', K.green], 'Installed ', ['craft-core', K.white, true], [' 0.8s', K.gray]),
   line(),
-  ...boxed([['✔ ', K.green], ['1 plugin', K.white, true], [' · ', K.gray], ['5 skills', K.white, true], [' → this project (just me)', K.gray]]),
+  ...boxed([['✔ ', K.green], ['1 plugin', K.white, true], [' · ', K.gray], [`${CORE.length} skills`, K.white, true], [' → this project (just me)', K.gray]]),
   line(),
   line(['  Next', K.white, true], ['  nothing to commit: just-me files are excluded from git', K.gray]),
   line(['  › ', K.amber], 'restart Claude Code, or run ', ['/reload-plugins', K.amber]),
@@ -109,26 +139,30 @@ const frames = [
   { d: 1.3, lines: [prompt(typed, false), line(), ...head, ...installing] },
   { d: 5.5, lines: [prompt(typed, false), line(), ...head, ...finished] },
 ];
-const W = 920, LH = 20, TOP = 64, H = TOP + Math.max(...frames.map((f) => f.lines.length)) * LH + 28;
-const total = frames.reduce((a, f) => a + f.d, 0);
-let t = 0;
-const css = [], groups = [];
-frames.forEach((f, i) => {
-  const s = (t / total) * 100, e = ((t + f.d) / total) * 100; t += f.d;
-  const last = i === frames.length - 1;
-  css.push(`@keyframes f${i}{0%{opacity:${i === 0 ? 1 : 0}}${i ? `${s.toFixed(3)}%{opacity:1}` : ''}${last ? '' : `${e.toFixed(3)}%{opacity:0}`}100%{opacity:${last ? 1 : 0}}}.f${i}{animation:f${i} ${total.toFixed(2)}s step-end infinite}`);
-  groups.push(`<g class="f f${i}">${text(f.lines, 28, TOP, LH)}</g>`);
-});
-const demo = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Running skills: pick a scenario, choose just-me scope, check craft-core, install">
-<style>.f{opacity:0}.f${frames.length - 1}{opacity:1}text{font-family:${MONO}}${css.join('')}@media (prefers-reduced-motion:reduce){.f{animation:none!important;opacity:0}.f${frames.length - 1}{opacity:1}}</style>
-<rect width="${W}" height="${H}" rx="12" fill="${K.bg}"/>
-<rect width="${W}" height="38" rx="12" fill="${K.bar}"/><rect y="26" width="${W}" height="12" fill="${K.bar}"/>
-<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
-<text x="${W / 2}" y="24" text-anchor="middle" font-size="12" fill="${K.gray}" font-family="${MONO}">skills — acme-api</text>
-${groups.join('\n')}
-</svg>
-`;
-writeFileSync(join(OUT, 'demo.svg'), demo);
+const wrote = [terminal({ file: 'demo.svg', title: 'skills — acme-api', label: 'Running skills: pick a scenario, choose just-me scope, check craft-core, install', frames })];
+
+// ---------- guards ----------
+// The messages are what hooks/test-guard.mjs and hooks/push-guard.mjs print; the deny rule is in cli/skills.mjs.
+const ask = (s) => line(['❯ ', K.amber], [s, K.white, true]);
+const act = (s, note = '') => line(['  ● ', K.dim], [s, K.fg], [note, K.gray]);
+const verdict = (mark, word, col, s) => line([`    ${mark} ${word.padEnd(11)}`, col, true], [s, K.dim]);
+const more = (s) => line([' '.repeat(17), K.dim], [s, K.dim]);
+const beats = [
+  [[ask('throw away my changes and start again'), act('git reset --hard')],
+    [verdict('✖', 'blocked', K.red, 'a deny rule: this can\'t be undone')]],
+  [[line(), ask('get the tests passing'), act('checkout.test.ts', '  test( → test.skip(')],
+    [verdict('?', 'asks you', K.amber, 'Test guard: this weakens tests'), more('- adds 1 skip/xfail/disabled marker'), more('Approve only if the test itself is wrong.')]],
+  [[line(), ask('push it'), act('git push', '  the branch changes src/auth.ts')],
+    [verdict('▲', 'warns', K.yellow, 'No security clearance for HEAD 955bbf413273.'), more('Run the security-gate skill first.')]],
+];
+const guardFrames = [];
+let shown = [];
+for (const [request, answer] of beats) {
+  guardFrames.push({ d: 1.3, lines: (shown = [...shown, ...request]) });
+  guardFrames.push({ d: 2.6, lines: (shown = [...shown, ...answer]) });
+}
+guardFrames.at(-1).d = 6;
+wrote.push(terminal({ file: 'guards.svg', title: 'claude — acme-api', label: 'Claude is blocked from git reset --hard, asks before skipping a test, and warns before pushing an auth change without a security check', frames: guardFrames }));
 
 // ---------- banner ----------
 const BW = 1280, BH = 400;
@@ -170,4 +204,4 @@ ${chipSvg}
 </svg>
 `;
 writeFileSync(join(OUT, 'banner.svg'), banner);
-console.log(`wrote assets/banner.svg and assets/demo.svg (${frames.length} frames, ${total.toFixed(1)}s loop)`);
+console.log(`wrote assets/banner.svg, ${wrote.join(', ')}`);

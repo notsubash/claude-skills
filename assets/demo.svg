@@ -83,14 +83,14 @@
 <text x="28" y="224" font-size="14" xml:space="preserve"><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">Install where?</tspan><tspan fill="#f5a623"> this project (just me)</tspan></text>
 <text x="28" y="244" font-size="14" xml:space="preserve"><tspan fill="#f5a623">? </tspan><tspan fill="#ffffff" font-weight="700">Plugins for this project (just me)</tspan><tspan fill="#5d6570">  space toggle · enter confirm · esc cancel</tspan></text>
 <text x="28" y="264" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  BUNDLES</tspan></text>
-<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">core          </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">The everyday stack: craft-core + ops + superpowers + …</tspan></text>
-<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">web           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">UI/UX stack: craft-web + stageshow + charles + emil + …</tspan></text>
+<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">core          </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">The everyday stack: craft-core + ops + superpowers + matt-eng + ponytail + i-ha…</tspan></text>
+<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">web           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">UI/UX stack: craft-web + stageshow + charles + emil + playwright</tspan></text>
 <text x="28" y="324" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  MY PLUGINS</tspan></text>
-<text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#ffffff" font-weight="700">craft-core    </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Senior PRs, security gate, project docs, product lens, deepen</tspan></text>
-<text x="28" y="364" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">ops           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Bug triage, observability, dependency updates, releases</tspan></text>
+<text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#ffffff" font-weight="700">craft-core    </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Senior PRs, security gate, docs, product lens, ADRs, honest tests, AI evals</tspan></text>
+<text x="28" y="364" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">ops           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Incidents, bug triage, observability, deps, releases, maintenance</tspan></text>
 <text x="28" y="384" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">oss           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Contribute upstream the maintainers' way</tspan></text>
 <text x="28" y="404" font-size="14" xml:space="preserve"></text>
-<text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">deepen, product-lens, project-docs, security-gate, senior-pr</tspan></text>
+<text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">ai-evals, architecture-decisions, deepen, product-lens, project-docs, security-gate, se…</tspan></text>
 <text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">push guard + test guard + deny rules for .env, resets, merges</tspan></text>
 <text x="28" y="464" font-size="14" xml:space="preserve"></text>
 <text x="28" y="484" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  selected: </tspan><tspan fill="#5d6570">nothing</tspan></text></g>
@@ -105,14 +105,14 @@
 <text x="28" y="224" font-size="14" xml:space="preserve"><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">Install where?</tspan><tspan fill="#f5a623"> this project (just me)</tspan></text>
 <text x="28" y="244" font-size="14" xml:space="preserve"><tspan fill="#f5a623">? </tspan><tspan fill="#ffffff" font-weight="700">Plugins for this project (just me)</tspan><tspan fill="#5d6570">  space toggle · enter confirm · esc cancel</tspan></text>
 <text x="28" y="264" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  BUNDLES</tspan></text>
-<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">core          </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">The everyday stack: craft-core + ops + superpowers + …</tspan></text>
-<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">web           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">UI/UX stack: craft-web + stageshow + charles + emil + …</tspan></text>
+<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">core          </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">The everyday stack: craft-core + ops + superpowers + matt-eng + ponytail + i-ha…</tspan></text>
+<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">web           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">UI/UX stack: craft-web + stageshow + charles + emil + playwright</tspan></text>
 <text x="28" y="324" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  MY PLUGINS</tspan></text>
-<text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#3fb950">◉ </tspan><tspan fill="#ffffff" font-weight="700">craft-core    </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Senior PRs, security gate, project docs, product lens, deepen</tspan></text>
-<text x="28" y="364" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">ops           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Bug triage, observability, dependency updates, releases</tspan></text>
+<text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#3fb950">◉ </tspan><tspan fill="#ffffff" font-weight="700">craft-core    </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Senior PRs, security gate, docs, product lens, ADRs, honest tests, AI evals</tspan></text>
+<text x="28" y="364" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">ops           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Incidents, bug triage, observability, deps, releases, maintenance</tspan></text>
 <text x="28" y="384" font-size="14" xml:space="preserve"><tspan fill="#f5a623">  </tspan><tspan fill="#5d6570">○ </tspan><tspan fill="#d7dae0">oss           </tspan><tspan fill="#5d6570">    </tspan><tspan fill="#5d6570">Contribute upstream the maintainers' way</tspan></text>
 <text x="28" y="404" font-size="14" xml:space="preserve"></text>
-<text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">deepen, product-lens, project-docs, security-gate, senior-pr</tspan></text>
+<text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#5d6570">    skills   </tspan><tspan fill="#d7dae0">ai-evals, architecture-decisions, deepen, product-lens, project-docs, security-gate, se…</tspan></text>
 <text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#d6a32e">    hooks    </tspan><tspan fill="#d7dae0">push guard + test guard + deny rules for .env, resets, merges</tspan></text>
 <text x="28" y="464" font-size="14" xml:space="preserve"></text>
 <text x="28" y="484" font-size="14" xml:space="preserve"><tspan fill="#5d6570">  selected: </tspan><tspan fill="#3fb950">craft-core</tspan></text></g>
@@ -128,7 +128,7 @@
 <text x="28" y="244" font-size="14" xml:space="preserve"><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">Plugins for this project (just me)</tspan><tspan fill="#f5a623"> craft-core</tspan></text>
 <text x="28" y="264" font-size="14" xml:space="preserve"></text>
 <text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#ffffff" font-weight="700">  Plan</tspan><tspan fill="#5d6570"> · this project (just me)</tspan></text>
-<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  + </tspan><tspan fill="#ffffff" font-weight="700">craft-core</tspan><tspan fill="#5d6570"> 5 skills · has hooks</tspan></text>
+<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  + </tspan><tspan fill="#ffffff" font-weight="700">craft-core</tspan><tspan fill="#5d6570"> 8 skills · has hooks</tspan></text>
 <text x="28" y="324" font-size="14" xml:space="preserve"></text>
 <text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">? </tspan><tspan fill="#ffffff" font-weight="700">Apply?</tspan><tspan fill="#5d6570"> (Y/n) </tspan><tspan fill="#3fb950">yes</tspan></text>
 <text x="28" y="364" font-size="14" xml:space="preserve"></text>
@@ -145,14 +145,14 @@
 <text x="28" y="244" font-size="14" xml:space="preserve"><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">Plugins for this project (just me)</tspan><tspan fill="#f5a623"> craft-core</tspan></text>
 <text x="28" y="264" font-size="14" xml:space="preserve"></text>
 <text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#ffffff" font-weight="700">  Plan</tspan><tspan fill="#5d6570"> · this project (just me)</tspan></text>
-<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  + </tspan><tspan fill="#ffffff" font-weight="700">craft-core</tspan><tspan fill="#5d6570"> 5 skills · has hooks</tspan></text>
+<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  + </tspan><tspan fill="#ffffff" font-weight="700">craft-core</tspan><tspan fill="#5d6570"> 8 skills · has hooks</tspan></text>
 <text x="28" y="324" font-size="14" xml:space="preserve"></text>
 <text x="28" y="344" font-size="14" xml:space="preserve"><tspan fill="#f5a623">? </tspan><tspan fill="#ffffff" font-weight="700">Apply?</tspan><tspan fill="#5d6570"> (Y/n) </tspan><tspan fill="#3fb950">yes</tspan></text>
 <text x="28" y="364" font-size="14" xml:space="preserve"></text>
 <text x="28" y="384" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  ✔ </tspan><tspan fill="#d7dae0">Installed </tspan><tspan fill="#ffffff" font-weight="700">craft-core</tspan><tspan fill="#5d6570"> 0.8s</tspan></text>
 <text x="28" y="404" font-size="14" xml:space="preserve"></text>
 <text x="28" y="424" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  ╭────────────────────────────────────────────────╮</tspan></text>
-<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  │ </tspan><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">1 plugin</tspan><tspan fill="#5d6570"> · </tspan><tspan fill="#ffffff" font-weight="700">5 skills</tspan><tspan fill="#5d6570"> → this project (just me)</tspan><tspan fill="#3fb950"> │</tspan></text>
+<text x="28" y="444" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  │ </tspan><tspan fill="#3fb950">✔ </tspan><tspan fill="#ffffff" font-weight="700">1 plugin</tspan><tspan fill="#5d6570"> · </tspan><tspan fill="#ffffff" font-weight="700">8 skills</tspan><tspan fill="#5d6570"> → this project (just me)</tspan><tspan fill="#3fb950"> │</tspan></text>
 <text x="28" y="464" font-size="14" xml:space="preserve"><tspan fill="#3fb950">  ╰────────────────────────────────────────────────╯</tspan></text>
 <text x="28" y="484" font-size="14" xml:space="preserve"></text>
 <text x="28" y="504" font-size="14" xml:space="preserve"><tspan fill="#ffffff" font-weight="700">  Next</tspan><tspan fill="#5d6570">  nothing to commit: just-me files are excluded from git</tspan></text>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="372" viewBox="0 0 920 372" role="img" aria-label="Claude is blocked from git reset --hard, asks before skipping a test, and warns before pushing an auth change without a security check">
+<style>.f{opacity:0}.f5{opacity:1}text{font-family:ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace}@keyframes f0{0%{opacity:1}8.609%{opacity:0}100%{opacity:0}}.f0{animation:f0 15.10s step-end infinite}@keyframes f1{0%{opacity:0}8.609%{opacity:1}25.828%{opacity:0}100%{opacity:0}}.f1{animation:f1 15.10s step-end infinite}@keyframes f2{0%{opacity:0}25.828%{opacity:1}34.437%{opacity:0}100%{opacity:0}}.f2{animation:f2 15.10s step-end infinite}@keyframes f3{0%{opacity:0}34.437%{opacity:1}51.656%{opacity:0}100%{opacity:0}}.f3{animation:f3 15.10s step-end infinite}@keyframes f4{0%{opacity:0}51.656%{opacity:1}60.265%{opacity:0}100%{opacity:0}}.f4{animation:f4 15.10s step-end infinite}@keyframes f5{0%{opacity:0}60.265%{opacity:1}100%{opacity:1}}.f5{animation:f5 15.10s step-end infinite}@media (prefers-reduced-motion:reduce){.f{animation:none!important;opacity:0}.f5{opacity:1}}</style>
+<rect width="920" height="372" rx="12" fill="#121418"/>
+<rect width="920" height="38" rx="12" fill="#1b1e24"/><rect y="26" width="920" height="12" fill="#1b1e24"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="44" cy="19" r="6" fill="#febc2e"/><circle cx="64" cy="19" r="6" fill="#28c840"/>
+<text x="460" y="24" text-anchor="middle" font-size="12" fill="#5d6570" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace">claude — acme-api</text>
+<g class="f f0"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text></g>
+<g class="f f1"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text>
+<text x="28" y="104" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">    ✖ blocked    </tspan><tspan fill="#8b939e">a deny rule: this can't be undone</tspan></text></g>
+<g class="f f2"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text>
+<text x="28" y="104" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">    ✖ blocked    </tspan><tspan fill="#8b939e">a deny rule: this can't be undone</tspan></text>
+<text x="28" y="124" font-size="14" xml:space="preserve"></text>
+<text x="28" y="144" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">get the tests passing</tspan></text>
+<text x="28" y="164" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">checkout.test.ts</tspan><tspan fill="#5d6570">  test( → test.skip(</tspan></text></g>
+<g class="f f3"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text>
+<text x="28" y="104" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">    ✖ blocked    </tspan><tspan fill="#8b939e">a deny rule: this can't be undone</tspan></text>
+<text x="28" y="124" font-size="14" xml:space="preserve"></text>
+<text x="28" y="144" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">get the tests passing</tspan></text>
+<text x="28" y="164" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">checkout.test.ts</tspan><tspan fill="#5d6570">  test( → test.skip(</tspan></text>
+<text x="28" y="184" font-size="14" xml:space="preserve"><tspan fill="#f5a623" font-weight="700">    ? asks you   </tspan><tspan fill="#8b939e">Test guard: this weakens tests</tspan></text>
+<text x="28" y="204" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">- adds 1 skip/xfail/disabled marker</tspan></text>
+<text x="28" y="224" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">Approve only if the test itself is wrong.</tspan></text></g>
+<g class="f f4"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text>
+<text x="28" y="104" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">    ✖ blocked    </tspan><tspan fill="#8b939e">a deny rule: this can't be undone</tspan></text>
+<text x="28" y="124" font-size="14" xml:space="preserve"></text>
+<text x="28" y="144" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">get the tests passing</tspan></text>
+<text x="28" y="164" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">checkout.test.ts</tspan><tspan fill="#5d6570">  test( → test.skip(</tspan></text>
+<text x="28" y="184" font-size="14" xml:space="preserve"><tspan fill="#f5a623" font-weight="700">    ? asks you   </tspan><tspan fill="#8b939e">Test guard: this weakens tests</tspan></text>
+<text x="28" y="204" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">- adds 1 skip/xfail/disabled marker</tspan></text>
+<text x="28" y="224" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">Approve only if the test itself is wrong.</tspan></text>
+<text x="28" y="244" font-size="14" xml:space="preserve"></text>
+<text x="28" y="264" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">push it</tspan></text>
+<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git push</tspan><tspan fill="#5d6570">  the branch changes src/auth.ts</tspan></text></g>
+<g class="f f5"><text x="28" y="64" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">throw away my changes and start again</tspan></text>
+<text x="28" y="84" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git reset --hard</tspan><tspan fill="#5d6570"></tspan></text>
+<text x="28" y="104" font-size="14" xml:space="preserve"><tspan fill="#f85149" font-weight="700">    ✖ blocked    </tspan><tspan fill="#8b939e">a deny rule: this can't be undone</tspan></text>
+<text x="28" y="124" font-size="14" xml:space="preserve"></text>
+<text x="28" y="144" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">get the tests passing</tspan></text>
+<text x="28" y="164" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">checkout.test.ts</tspan><tspan fill="#5d6570">  test( → test.skip(</tspan></text>
+<text x="28" y="184" font-size="14" xml:space="preserve"><tspan fill="#f5a623" font-weight="700">    ? asks you   </tspan><tspan fill="#8b939e">Test guard: this weakens tests</tspan></text>
+<text x="28" y="204" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">- adds 1 skip/xfail/disabled marker</tspan></text>
+<text x="28" y="224" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">Approve only if the test itself is wrong.</tspan></text>
+<text x="28" y="244" font-size="14" xml:space="preserve"></text>
+<text x="28" y="264" font-size="14" xml:space="preserve"><tspan fill="#f5a623">❯ </tspan><tspan fill="#ffffff" font-weight="700">push it</tspan></text>
+<text x="28" y="284" font-size="14" xml:space="preserve"><tspan fill="#8b939e">  ● </tspan><tspan fill="#d7dae0">git push</tspan><tspan fill="#5d6570">  the branch changes src/auth.ts</tspan></text>
+<text x="28" y="304" font-size="14" xml:space="preserve"><tspan fill="#d6a32e" font-weight="700">    ▲ warns      </tspan><tspan fill="#8b939e">No security clearance for HEAD 955bbf413273.</tspan></text>
+<text x="28" y="324" font-size="14" xml:space="preserve"><tspan fill="#8b939e">                 </tspan><tspan fill="#8b939e">Run the security-gate skill first.</tspan></text></g>
+</svg>
