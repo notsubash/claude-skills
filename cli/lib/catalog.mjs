@@ -64,7 +64,7 @@ export const HOOKS = {
 
 export const SECTIONS = { bundle: 'Bundles', own: 'My plugins', 'third-party': 'Third-party (pinned)' };
 
-// Scenario recipes: the pathways in the README, runnable as `skills use <id>`.
+// Scenario recipes: the pathways in docs/reference.md, runnable as `skills use <id>`.
 // scope: where these usually belong. The picker pre-selects it; flags override it.
 export const RECIPES = [
   { id: 'everyday', title: 'My own project, the full workflow', plugins: ['core'], scope: 'project',

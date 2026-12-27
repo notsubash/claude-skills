@@ -1,6 +1,6 @@
 # Playbook: which skill, when
 
-The README says what each skill does. This page says **what to type, in what order**, for the situations a senior engineer or AI engineer actually hits. Each scenario has three parts: what to install, the flow, and what to watch out for.
+The [reference](reference.md#how-to-use-each-skill) says what each skill does. This page says **what to type, in what order**, for the situations a senior engineer or AI engineer actually hits. Each scenario has three parts: what to install, the flow, and what to watch out for.
 
 How skills fire, in one paragraph: most skills trigger on their own when your prompt matches their description, so plain language works ("raise a PR", "is this worth building?"). Some are manual: type `/plugin:skill`, e.g. `/matt-eng:grill-with-docs`. When a request is fuzzy, `/craft-core:deepen <prompt>` rewrites it into the version a top professional would write and waits for your OK. Set `CRAFT_DEEPEN=on` to have it run on the first prompt of every session.
 

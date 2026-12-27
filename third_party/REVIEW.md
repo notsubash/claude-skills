@@ -120,7 +120,7 @@ ayghri/i-have-adhd @ `658a9d0` · MIT
 - **Fit:** the rules shape chat replies only. They defer to the harness system prompt and give way for "explain" requests, destructive actions (confirm first) and debug spirals, so they don't fight `senior-pr`, `security-gate` or the deny rules. They overlap craft-core's `terse` output style and `/caveman`. Pick one: ADHD mode when you want next-action-first replies, `terse` or `/caveman` when you only want fewer words.
 
 ## Recommended settings
-These follow from the reviews. `skills add` applies all of them (see README > Safeguards), and `skills remove` takes them out again. They're listed here for anyone installing these plugins without the CLI.
+These follow from the reviews. `skills add` applies all of them (see [docs/reference.md](../docs/reference.md#safeguards)), and `skills remove` takes them out again. They're listed here for anyone installing these plugins without the CLI.
 
 | For | Setting | Why |
 |---|---|---|
